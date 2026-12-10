@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="430" viewBox="0 0 1160 430">
+<rect width="1160" height="430" fill="#F5F8FF"/>
+<text x="40" y="46" font-family="DejaVu Sans,sans-serif" font-size="28" fill="#0C0A9E" text-anchor="start">UART 8-N-1: one byte, ten transmitted bits</text>
+<text x="40" y="88" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="start">Example byte 0x55 = 01010101; data is sent least significant bit first.</text>
+<text x="28" y="166" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="start">1</text>
+<text x="28" y="281" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="start">0</text>
+<line x1="76" y1="130" x2="76" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="117.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">IDLE</text>
+<text x="117.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle"></text>
+<line x1="159" y1="130" x2="159" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="200.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">START</text>
+<text x="200.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">0</text>
+<line x1="242" y1="130" x2="242" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="283.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D0</text>
+<text x="283.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">1</text>
+<line x1="325" y1="130" x2="325" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="366.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D1</text>
+<text x="366.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">0</text>
+<line x1="408" y1="130" x2="408" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="449.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D2</text>
+<text x="449.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">1</text>
+<line x1="491" y1="130" x2="491" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="532.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D3</text>
+<text x="532.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">0</text>
+<line x1="574" y1="130" x2="574" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="615.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D4</text>
+<text x="615.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">1</text>
+<line x1="657" y1="130" x2="657" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="698.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D5</text>
+<text x="698.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">0</text>
+<line x1="740" y1="130" x2="740" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="781.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D6</text>
+<text x="781.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">1</text>
+<line x1="823" y1="130" x2="823" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="864.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">D7</text>
+<text x="864.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">0</text>
+<line x1="906" y1="130" x2="906" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="947.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">STOP</text>
+<text x="947.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle">1</text>
+<line x1="989" y1="130" x2="989" y2="310" stroke="#CCD4E4" stroke-dasharray="4 5"/>
+<text x="1030.5" y="125" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#187F93" text-anchor="middle">IDLE</text>
+<text x="1030.5" y="335" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C" text-anchor="middle"></text>
+<path d="M 76,160 L 159,160 L 159,275 L 242,275 L 242,160 L 325,160 L 325,275 L 408,275 L 408,160 L 491,160 L 491,275 L 574,275 L 574,160 L 657,160 L 657,275 L 740,275 L 740,160 L 823,160 L 823,275 L 906,275 L 906,160 L 989,160 L 989,160 L 1072,160" fill="none" stroke="#0C0A9E" stroke-width="4"/>
+<text x="40" y="393" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#187F93" text-anchor="start">1 start bit + 8 data bits + no parity + 1 stop bit. There is no separate clock wire.</text>
+</svg>

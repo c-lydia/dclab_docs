@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" fill="#F5F8FF"/>
+<text x="35" y="45" font-family="DejaVu Sans,sans-serif" font-size="28" fill="#0C0A9E">CAN: two nodes and termination at both bus ends</text>
+<rect x="35" y="95" width="320" height="100" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="50" y="127" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">Node A / ESP32</text>
+<text x="55" y="166" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">TX21</text>
+<text x="270" y="166" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">RX22</text>
+<rect x="35" y="245" width="320" height="100" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="50" y="277" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">CAN transceiver</text>
+<text x="55" y="318" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">TXD</text>
+<text x="270" y="318" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">RXD</text>
+<path d="M80,195 L80,245" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M295,195 L295,245" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<text x="110" y="385" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">CANH</text>
+<text x="290" y="385" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">CANL</text>
+<path d="M100,345 L100,430" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M280,345 L280,480" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<rect x="830" y="95" width="320" height="100" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="845" y="127" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">Node B / ESP32</text>
+<text x="850" y="166" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">TX21</text>
+<text x="1065" y="166" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">RX22</text>
+<rect x="830" y="245" width="320" height="100" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="845" y="277" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">CAN transceiver</text>
+<text x="850" y="318" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">TXD</text>
+<text x="1065" y="318" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">RXD</text>
+<path d="M875,195 L875,245" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M1090,195 L1090,245" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<text x="905" y="385" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">CANH</text>
+<text x="1085" y="385" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">CANL</text>
+<path d="M895,345 L895,430" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M1075,345 L1075,480" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M100,430 L1075,430" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M100,480 L1075,480" fill="none" stroke="#187F93" stroke-width="3"/>
+<circle cx="100" cy="430" r="5" fill="#0C0A9E"/>
+<circle cx="100" cy="480" r="5" fill="#0C0A9E"/>
+<path d="M100,430 L100,440" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<rect x="93" y="440" width="14" height="30" fill="white" stroke="#0C0A9E" stroke-width="2"/>
+<path d="M100,470 L100,480" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<text x="115" y="462" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#B04572">120 Ω</text>
+<circle cx="1075" cy="430" r="5" fill="#0C0A9E"/>
+<circle cx="1075" cy="480" r="5" fill="#0C0A9E"/>
+<path d="M1075,430 L1075,440" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<rect x="1068" y="440" width="14" height="30" fill="white" stroke="#0C0A9E" stroke-width="2"/>
+<path d="M1075,470 L1075,480" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<text x="1090" y="462" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#B04572">120 Ω</text>
+<text x="400" y="412" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#187F93">CANH ─ twisted pair ─ CANL</text>
+<text x="400" y="530" font-family="DejaVu Sans,sans-serif" font-size="24" fill="#B04572">120 Ω || 120 Ω ≈ 60 Ω</text>
+<text x="35" y="575" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">Power off for resistance checks. Share a reference; verify supply and enable pins.</text>
+</svg>

@@ -1,0 +1,23 @@
+digraph G {
+
+graph [bgcolor="#F5F8FF", pad="0.25", nodesep="0.4", ranksep="0.55"];
+node [shape=box, style="rounded,filled", fillcolor="#E4EAF8", color="#CCD4E4",
+      fontname="DejaVu Sans", fontsize=18, fontcolor="#21283C", margin="0.18,0.15"];
+edge [color="#187F93", fontname="DejaVu Sans", fontsize=15, fontcolor="#57627B", arrowsize=0.8];
+
+rankdir=LR;
+age [label="Check old input age\nThen save arrival time"];
+x [label="New X press?", shape=diamond];
+toggle [label="Toggle estop\nClear target"];
+remember [label="Remember X\nCheck estop"];
+zero [label="Stopped:\npublish zero", color="#B43177"];
+map [label="Enabled:\nmap sticks\nand store target"];
+age -> x;
+x -> toggle [label="Yes"];
+x -> remember [label="No"];
+toggle -> remember;
+remember -> zero;
+remember -> map;
+{rank=same;zero;map;}
+
+}

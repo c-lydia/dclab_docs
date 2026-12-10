@@ -1,0 +1,6 @@
+{
+  "name": "dclab-course-math",
+  "private": true,
+  "description": "Local LaTeX-to-SVG rendering for course slides and PDF handouts",
+  "dependencies": {"mathjax-full": "3.2.2"}
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" fill="#F5F8FF"/>
+<text x="35" y="45" font-family="DejaVu Sans,sans-serif" font-size="28" fill="#0C0A9E">I2C: shared SDA and SCL, pulled up to 3.3 V</text>
+<rect x="45" y="350" width="290" height="135" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="60" y="382" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">ESP32 controller</text>
+<text x="67" y="410" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">SDA</text>
+<text x="250" y="410" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">SCL</text>
+<text x="60" y="455" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#21283C">Common reference: GND</text>
+<path d="M90,245 L90,350" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="90" cy="245" r="5" fill="#0C0A9E"/>
+<path d="M275,295 L275,350" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="275" cy="295" r="5" fill="#0C0A9E"/>
+<rect x="440" y="350" width="290" height="135" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="455" y="382" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">Target A</text>
+<text x="462" y="410" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">SDA</text>
+<text x="645" y="410" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">SCL</text>
+<text x="455" y="455" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#21283C">Common reference: GND</text>
+<path d="M485,245 L485,350" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="485" cy="245" r="5" fill="#0C0A9E"/>
+<path d="M670,295 L670,350" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="670" cy="295" r="5" fill="#0C0A9E"/>
+<rect x="830" y="350" width="290" height="135" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="845" y="382" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">Target B</text>
+<text x="852" y="410" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">SDA</text>
+<text x="1035" y="410" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">SCL</text>
+<text x="845" y="455" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#21283C">Common reference: GND</text>
+<path d="M875,245 L875,350" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="875" cy="245" r="5" fill="#0C0A9E"/>
+<path d="M1060,295 L1060,350" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="1060" cy="295" r="5" fill="#0C0A9E"/>
+<path d="M70,245 L1100,245" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M70,295 L1100,295" fill="none" stroke="#187F93" stroke-width="3"/>
+<text x="60" y="225" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#0C0A9E">SDA</text>
+<text x="60" y="327" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#187F93">SCL</text>
+<text x="650" y="100" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">3.3 V</text>
+<path d="M680,110 L680,130" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M680,130 L680,140" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<rect x="673" y="140" width="14" height="45" fill="white" stroke="#0C0A9E" stroke-width="2"/>
+<path d="M680,185 L680,195" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M680,195 L680,245" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="680" cy="245" r="5" fill="#0C0A9E"/>
+<text x="730" y="100" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">3.3 V</text>
+<path d="M760,110 L760,130" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M760,130 L760,140" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<rect x="753" y="140" width="14" height="45" fill="white" stroke="#0C0A9E" stroke-width="2"/>
+<path d="M760,185 L760,195" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M760,195 L760,295" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="760" cy="295" r="5" fill="#0C0A9E"/>
+<text x="820" y="155" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#21283C">One effective pull-up per net</text>
+<text x="820" y="185" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#21283C">Check resistors already fitted.</text>
+<text x="45" y="545" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#187F93">Targets need distinct usable addresses on this bus.</text>
+<text x="45" y="585" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">Signal map: verify module power and pin labels separately.</text>
+</svg>

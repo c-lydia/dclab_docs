@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1008pt" height="374.4pt" viewBox="0 0 1008 374.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-25T15:18:34.430943</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 374.4 
+L 1008 374.4 
+L 1008 0 
+L 0 0 
+z
+" style="fill: #f5f8ff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.44 148.707 
+L 172.224 148.707 
+Q 177.7536 148.707 177.7536 143.403 
+L 177.7536 81.744 
+Q 177.7536 76.44 172.224 76.44 
+L 37.44 76.44 
+Q 31.9104 76.44 31.9104 81.744 
+L 31.9104 143.403 
+Q 31.9104 148.707 37.44 148.707 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #e4eaf8; stroke: #ccd4e4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 241.344 148.707 
+L 403.776 148.707 
+Q 409.3056 148.707 409.3056 143.403 
+L 409.3056 81.744 
+Q 409.3056 76.44 403.776 76.44 
+L 241.344 76.44 
+Q 235.8144 76.44 235.8144 81.744 
+L 235.8144 143.403 
+Q 235.8144 148.707 241.344 148.707 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #0c0a9e; stroke: #ccd4e4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 472.896 148.707 
+L 638.784 148.707 
+Q 644.3136 148.707 644.3136 143.403 
+L 644.3136 81.744 
+Q 644.3136 76.44 638.784 76.44 
+L 472.896 76.44 
+Q 467.3664 76.44 467.3664 81.744 
+L 467.3664 143.403 
+Q 467.3664 148.707 472.896 148.707 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #e4eaf8; stroke: #ccd4e4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 739.008 148.707 
+L 963.648 148.707 
+Q 969.1776 148.707 969.1776 143.403 
+L 969.1776 81.744 
+Q 969.1776 76.44 963.648 76.44 
+L 739.008 76.44 
+Q 733.4784 76.44 733.4784 81.744 
+L 733.4784 143.403 
+Q 733.4784 148.707 739.008 148.707 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #0c0a9e; stroke: #ccd4e4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 177.680953 113.568 
+Q 206.783108 113.568 233.090178 113.568 
+" clip-path="url(#p5ea496ae90)" style="fill: none; stroke: #187f93; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 225.490178 109.768 
+L 233.090178 113.568 
+L 225.490178 117.368 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #187f93; stroke: #187f93; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 409.232953 113.568 
+Q 438.335108 113.568 464.642178 113.568 
+" clip-path="url(#p5ea496ae90)" style="fill: none; stroke: #187f93; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 457.042178 109.768 
+L 464.642178 113.568 
+L 457.042178 117.368 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #187f93; stroke: #187f93; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 644.241902 113.568 
+Q 688.897968 113.568 730.758949 113.568 
+" clip-path="url(#p5ea496ae90)" style="fill: none; stroke: #187f93; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 723.158949 109.768 
+L 730.758949 113.568 
+L 723.158949 117.368 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #187f93; stroke: #187f93; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 739.008 291.252 
+L 963.648 291.252 
+Q 969.1776 291.252 969.1776 285.948 
+L 969.1776 224.289 
+Q 969.1776 218.985 963.648 218.985 
+L 739.008 218.985 
+Q 733.4784 218.985 733.4784 224.289 
+L 733.4784 285.948 
+Q 733.4784 291.252 739.008 291.252 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #e4eaf8; stroke: #ccd4e4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 783.936 148.716712 
+Q 783.936 183.846438 783.936 216.181079 
+" clip-path="url(#p5ea496ae90)" style="fill: none; stroke: #0c0a9e; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 787.736 208.581079 
+L 783.936 216.181079 
+L 780.136 208.581079 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #0c0a9e; stroke: #0c0a9e; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 918.72 218.975288 
+Q 918.72 183.845562 918.72 151.510921 
+" clip-path="url(#p5ea496ae90)" style="fill: none; stroke: #b43177; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 914.92 159.110921 
+L 918.72 151.510921 
+L 922.52 159.110921 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #b43177; stroke: #b43177; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 472.896 291.252 
+L 638.784 291.252 
+Q 644.3136 291.252 644.3136 285.948 
+L 644.3136 224.289 
+Q 644.3136 218.985 638.784 218.985 
+L 472.896 218.985 
+Q 467.3664 218.985 467.3664 224.289 
+L 467.3664 285.948 
+Q 467.3664 291.252 472.896 291.252 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #e4eaf8; stroke: #ccd4e4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 161.856 291.252 
+L 396.864 291.252 
+Q 402.3936 291.252 402.3936 285.948 
+L 402.3936 224.289 
+Q 402.3936 218.985 396.864 218.985 
+L 161.856 218.985 
+Q 156.3264 218.985 156.3264 224.289 
+L 156.3264 285.948 
+Q 156.3264 291.252 161.856 291.252 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #e4eaf8; stroke: #ccd4e4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 733.550098 254.787 
+Q 688.894032 254.787 647.033051 254.787 
+" clip-path="url(#p5ea496ae90)" style="fill: none; stroke: #b43177; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 654.633051 258.587 
+L 647.033051 254.787 
+L 654.633051 250.987 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #b43177; stroke: #b43177; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 467.436094 254.787 
+Q 434.879627 254.787 405.118245 254.787 
+" clip-path="url(#p5ea496ae90)" style="fill: none; stroke: #b43177; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 412.718245 258.587 
+L 405.118245 254.787 
+L 412.718245 250.987 
+z
+" clip-path="url(#p5ea496ae90)" style="fill: #b43177; stroke: #b43177; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: start; fill: #187f93" x="37.44" y="34.008" transform="rotate(-0 37.44 34.008)">HOST / ROS 2</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: start; fill: #187f93" x="742.464" y="34.008" transform="rotate(-0 742.464 34.008)">MOTOR CONTROLLER</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 18px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #0c0a9e" x="104.832" y="105.102" transform="rotate(-0 104.832 105.102)">Teleop / Nav</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #57627b" x="104.832" y="131.911" transform="rotate(-0 104.832 131.911)">Body-frame Twist</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 18px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="322.56" y="105.102" transform="rotate(-0 322.56 105.102)">Kinematics</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; fill: #ffffff" transform="translate(260.302188 124.111)">Timeout → transform</text>
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; fill: #ffffff" transform="translate(258.442578 139.711)">→ per-wheel rate limit</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 18px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #0c0a9e" x="555.84" y="105.102" transform="rotate(-0 555.84 105.102)">can_drive_c</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #57627b" x="555.84" y="131.911" transform="rotate(-0 555.84 131.911)">ROS messages ↔ CAN</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 18px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="851.328" y="105.102" transform="rotate(-0 851.328 105.102)">STM32 velocity PID</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="851.328" y="131.911" transform="rotate(-0 851.328 131.911)">Setpoint → motor drive</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #187f93" x="208.1664" y="63.843" transform="rotate(-0 208.1664 63.843)">/cmd_vel</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #187f93" x="438.336" y="63.843" transform="rotate(-0 438.336 63.843)">/publish_motor</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #187f93" x="689.2416" y="63.843" transform="rotate(-0 689.2416 63.843)">can0 / 1 Mbps</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 18px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #0c0a9e" x="851.328" y="247.647" transform="rotate(-0 851.328 247.647)">Wheel + encoder</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #57627b" x="851.328" y="274.456" transform="rotate(-0 851.328 274.456)">Measured angular velocity</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; fill: #b43177" transform="translate(933.9264 174.498)">Local</text>
+    <text style="font-size: 10px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; fill: #b43177" transform="translate(933.9264 186.498)">feedback</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 18px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #0c0a9e" x="555.84" y="247.647" transform="rotate(-0 555.84 247.647)">CAN feedback</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #57627b" x="555.84" y="274.456" transform="rotate(-0 555.84 274.456)">Encoder frame decoding</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 18px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #0c0a9e" x="279.36" y="247.647" transform="rotate(-0 279.36 247.647)">ROS 2 monitoring</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 13px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #57627b" x="279.36" y="274.456" transform="rotate(-0 279.36 274.456)">/encoder_feedback</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #b43177" x="555.84" y="194.454" transform="rotate(-0 555.84 194.454)">can_drive_c receive path</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #57627b" x="469.44" y="319.098" transform="rotate(-0 469.44 319.098)">Telemetry returns measured wheel speeds; the STM32 closes the velocity loop.</text>
+   </g>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 11px; font-family: 'Ubuntu Sans', 'DejaVu Sans'; text-anchor: middle; fill: #57627b" x="504" y="365.04" transform="rotate(-0 504 365.04)">LOGICAL MESSAGE FLOW  /  Four MotorCommand messages per 20 Hz control cycle; encoder feedback follows the receive path</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5ea496ae90">
+   <rect x="20.16" y="7.488" width="967.68" height="318.24"/>
+  </clipPath>
+ </defs>
+</svg>
