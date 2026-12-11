@@ -99,8 +99,10 @@ def render_references(slide, item, theme):
                 run.font.color.rgb = theme.rgb(theme.CYAN)
                 run.font.underline = True
         paragraph.space_after = Pt(0)
-        theme.txt(slide, 1.12, y + .82, 11.3, .85,
-                  '• ' + entry['detail'], 14, theme.MUTED,
+        detail_size = 12 if len(entry['detail']) > 360 else 14
+        detail_height = 2.3 if len(item['entries']) == 1 else .85
+        theme.txt(slide, 1.12, y + .82, 11.3, detail_height,
+                  '• ' + entry['detail'], detail_size, theme.MUTED,
                   name='Reference details')
         if index == 0 and len(item['entries']) > 1:
             theme.line(slide, .85, y + 1.7, 12.45, y + 1.7, theme.RULE)

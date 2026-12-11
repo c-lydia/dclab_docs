@@ -1,4 +1,4 @@
-By: >_ terminal_gremlin (c-lydia^_^)
+By: `>_terminal_gremlin` (`c-lydia^_^`)
 	Chheng Lydia
 
 ## Teleoperation Architecture and Command Mapping
@@ -177,7 +177,7 @@ This is a software stop command. Actual stopping depends on the downstream motor
 
 Chanketta Kun's [DCLab `dc_controller_legacy` receiver](https://github.com/c-lydia/2027_robot/blob/2fde01fe9efd8b04f4e22ddf80fefc45a59d74f9/src/dc_controller_legacy/dc_controller_legacy/gamepad_default.py) decodes the Android controller's UDP input and publishes `/pad`. The teleop node converts it to `/cmd_vel`; the existing kinematics and CAN nodes convert that command into wheel motion.
 
-![Gamepad input, teleoperation, and downstream motor-command path](figures/architecture.svg)
+![Gamepad input, teleoperation, and downstream motor-command path](../figures/architecture.svg)
 
 *Figure 1. Teleop handles joystick mapping, the X-button stop, and input timeout. Wheel-speed calculation and motor control remain in the existing drive nodes.*
 
@@ -190,7 +190,7 @@ Chanketta Kun's [DCLab `dc_controller_legacy` receiver](https://github.com/c-lyd
 
 ### Gamepad Message
 
-Use the provided [BetterGamePad.msg](source/BetterGamePad.msg) in the `custom_messages` package. The name is case-sensitive: **BetterGamePad** has a capital P. This lesson reads:
+Use the provided [BetterGamePad.msg](../source/BetterGamePad.msg) in the `custom_messages` package. The name is case-sensitive: **BetterGamePad** has a capital P. This lesson reads:
 
 | Field            | Purpose                  |
 | ---------------- | ------------------------ |
@@ -205,7 +205,7 @@ ROS calls `pad_callback()` whenever a gamepad message arrives. The callback chec
 
 Separately, `timer_callback()` runs every 0.05 s. It checks whether the last gamepad message is too old and then publishes either the stored command or zero. Separating these two callbacks lets the node keep publishing and checking the connection between gamepad messages.
 
-![Joystick callback and periodic command publication](figures/logic_flow.svg)
+![Joystick callback and periodic command publication](../figures/logic_flow.svg)
 
 *Figure 2. The X button changes the `estop` Boolean once per press. When `estop` is true, the output is zero.*
 
@@ -223,224 +223,41 @@ The UDP receiver and teleop node are launched as separate processes. The receive
 
 A manually created Python thread is not controlled by ROS callback groups. If a future version shares a received input sample with such a thread, update and copy the **whole sample** under the same lock. Locking just one analog field would not protect the associated button values and reception time. Keep blocking socket reads outside that lock. Python's [`Lock` documentation](https://docs.python.org/3/library/threading.html#lock-objects) explains the `with lock:` syntax.
 
-For this lesson, keep the current callback arrangement and the complete teleop implementation in `main.py`. If you later allow callbacks to overlap, revisit both the shared data and the order of stop/velocity publication. Compare this with the [encoder lesson](../quadrature_encoders/notes/Quadrature%20Encoders%2C%20Interrupts%2C%20and%20Speed%20Measurement.md), where the ISR and main loop explicitly use the same critical-section lock.
+For this lesson, keep the current callback arrangement and the complete teleop implementation in `main.py`. If you later allow callbacks to overlap, revisit both the shared data and the order of stop/velocity publication. Compare this with the [encoder lesson](../../quadrature_encoders/notes/Quadrature%20Encoders%2C%20Interrupts%2C%20and%20Speed%20Measurement.md), where the ISR and main loop explicitly use the same critical-section lock.
 
 ## Implementation
 
-### Preparation
+Package setup and run commands are in the [source README](../source/README.md).
 
-Use the `~/omni_robot_ws` workspace and `omni_robot` package from the [kinematics lesson](../omni_kinematic/notes/Omnidirectional%20Kinematics%2C%20Matrix%20Transformation%2C%20and%20ROS%202%20Implementation.md). The commands below use ROS 2 Jazzy and Bash; substitute your installed distribution if needed.
+### Manual Control Logic
 
-1. Copy the provided `dc_controller_legacy` and `custom_messages` packages into `~/omni_robot_ws/src` if they are not already there.
-2. Check that `custom_messages/msg/BetterGamePad.msg` is included in the interface package's existing `rosidl_generate_interfaces` list:
+The [reference node](../source/main.py) brings the mapping and stop behavior together. Normalization and deadzones determine the requested body velocity; button state and input age determine whether that request is permitted.
 
-```cmake
-rosidl_generate_interfaces(${PROJECT_NAME}
-  # Keep the other message entries already present.
-  "msg/BetterGamePad.msg"
-)
-```
+The node starts stopped. A new X press changes the stop flag once, while a held button leaves it unchanged. A timeout also clears the stored velocity, so receiving packets again cannot revive a command from before the gap. The 20 Hz timer continues publishing zero until another deliberate enable event.
 
-3. Create `main.py` inside `~/omni_robot_ws/src/omni_robot/omni_robot/`.
-
-### Teleoperation Code
-
-Put all the following code in `main.py`. A downloadable copy is available as [main.py](source/main.py).
+The button event is the key difference between a press and a held level:
 
 ```python
-#!/usr/bin/env python3
-"""ROS 2 teleoperation: /pad -> /cmd_vel with an X-button stop toggle."""
-
-import math
-import time
-
-import rclpy
-from rclpy.clock import Clock, ClockType
-from rclpy.executors import ExternalShutdownException
-from rclpy.node import Node
-from rclpy.qos import QoSProfile
-from geometry_msgs.msg import Twist
-from custom_messages.msg import BetterGamePad
-
-V_MAX = 0.7
-W_MAX = 0.5
-DEADZONE = 0.10
-PAD_TIMEOUT = 0.50
-CONTROL_PERIOD = 0.05
-FORWARD_SIGN = 1.0
-LEFT_SIGN = 1.0
-YAW_SIGN = 1.0
-ZERO = (0.0, 0.0, 0.0)
-
-def normalize(raw):
-    """Map byte endpoints to -1/+1 and the center (128) to exactly zero."""
-    if not 0 <= raw <= 255:
-        raise ValueError('Joystick value must be in [0, 255]')
-
-    return (raw - 128) / (128.0 if raw < 128 else 127.0)
-
-def map_sticks(left_x, left_y, right_x):
-    """Return body-frame (vx, vy, wz), with bounded radial translation."""
-    x, y, yaw = map(normalize, (left_x, left_y, right_x))
-    radius = math.hypot(x, y)
-
-    if radius <= DEADZONE:
-        x = y = 0.0
-    else:
-        magnitude = (min(radius, 1.0) - DEADZONE)/(1.0 - DEADZONE)
-        x, y = x * magnitude/radius, y * magnitude/radius
-
-    if abs(yaw) <= DEADZONE:
-        yaw = 0.0
-    else:
-        yaw = math.copysign((abs(yaw) - DEADZONE)/(1.0 - DEADZONE), yaw)
-
-    return FORWARD_SIGN * y * V_MAX, LEFT_SIGN * x * V_MAX, YAW_SIGN * yaw * W_MAX
-
-class Teleop(Node):
-    def __init__(self):
-        super().__init__('teleop_node')
-        self.estop = True
-        self.previous_x = True
-        self.last_pad_time = None
-        self.target = ZERO
-        self.publisher = self.create_publisher(Twist, '/cmd_vel', QoSProfile(depth=1))
-        # Subscription and timer share the default mutually exclusive group.
-        self.subscription = self.create_subscription(BetterGamePad, '/pad', self.pad_callback, QoSProfile(depth=10))
-        self.steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
-        self.timer = self.create_timer(CONTROL_PERIOD, self.timer_callback, clock=self.steady_clock)
-        self.get_logger().info('Stopped: release then press X to enable. Each new X press toggles stop.')
-
-    def stop(self):
-        self.estop = True
-        self.previous_x = True
-        self.target = ZERO
-
-    def check_timeout(self, now):
-        if self.last_pad_time is None or now - self.last_pad_time >= PAD_TIMEOUT:
-            self.stop()
-
-    def pad_callback(self, msg):
-        was_stopped = self.estop
-        now = time.monotonic()
-        self.check_timeout(now)
-        self.last_pad_time = now
-
-        if msg.button_x and not self.previous_x:
-            self.estop = not self.estop
-            self.target = ZERO
-
-        self.previous_x = bool(msg.button_x)
-
-        if not self.estop:
-            try:
-                self.target = map_sticks(
-                    msg.left_analog_x, msg.left_analog_y, msg.right_analog_x)
-            except ValueError:
-                self.stop()
-
-        if self.estop:
-            self.publish_command(ZERO)
-        if was_stopped != self.estop:
-            self.get_logger().info('Stopped' if self.estop else 'Teleop enabled')
-
-    def publish_command(self, command):
-        msg = Twist()
-        msg.linear.x, msg.linear.y, msg.angular.z = command
-        self.publisher.publish(msg)
-
-    def timer_callback(self):
-        was_stopped = self.estop
-        self.check_timeout(time.monotonic())
-        self.publish_command(ZERO if self.estop else self.target)
-
-        if not was_stopped and self.estop:
-            self.get_logger().warning('Pad timeout: stopped; release then press X to enable')
-
-def main(args=None):
-    rclpy.init(args=args)
-    node = None
-
-    try:
-        node = Teleop()
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass
-    finally:
-        if node is not None:
-            node.destroy_node()
-
-        if rclpy.ok():
-            rclpy.shutdown()
-
-if __name__ == '__main__':
-    main()
+pressed = bool(msg.button_x) and not previous_x
+previous_x = bool(msg.button_x)
 ```
 
-### How the Code Works
+The output decision belongs after input validation and timeout handling:
 
-1. **Initialization:** `Teleop` creates the `/pad` subscription, the `/cmd_vel` publisher, and a 20 Hz timer. The initial command is zero and `self.estop` starts as `True`.
-2. **Normalization and filtering:** `normalize()` implements the corrected byte conversion. `map_sticks()` applies the radial translation deadzone, the yaw deadzone, the direction signs, and the speed limits derived above.
-3. **Button handling:** `pad_callback()` compares the current X input with `self.previous_x`. A new press toggles `self.estop`; holding or releasing the button does not toggle it again.
-4. **Timeout:** `check_timeout()` compares the current time with `self.last_pad_time`. If input is missing or too old, `stop()` enables E-stop and clears the stored command.
-5. **Publication:** `publish_command()` writes the three command values into `linear.x`, `linear.y`, and `angular.z` of a new `Twist`. The unused axes remain zero. The timer publishes these messages regularly, including zero messages while stopped.
-
-### Package Configuration
-
-In `omni_robot/setup.py`, add the executable to the existing `console_scripts` list:
-
-```python
-entry_points={
-    'console_scripts': [
-        # Keep the other executables already present.
-        'main_node = omni_robot.main:main',
-    ],
-},
+```text
+if stopped or input expired:
+    target = zero body velocity
+publish target as Twist
 ```
 
-In `omni_robot/package.xml`, include these dependencies once:
+The subscription and timer share the default mutually exclusive callback group, so they make their decisions in sequence. The later state-machine lesson gives those decisions explicit application states.
 
-```xml
-<depend>rclpy</depend>
-<depend>geometry_msgs</depend>
-<depend>custom_messages</depend>
-```
 
-### Build
+### Callbacks and Command Timing
 
-```bash
-source /opt/ros/jazzy/setup.bash
-cd ~/omni_robot_ws
-colcon build --symlink-install --packages-up-to omni_robot dc_controller_legacy
-source install/setup.bash
-```
+`pad_callback()` updates the requested velocity when a valid message arrives. `timer_callback()` publishes the permitted velocity at a regular interval. Separating reception from publication gives the command stream a steady cadence even when input timing varies.
 
-Check that the gamepad message was generated:
-
-```bash
-ros2 interface show custom_messages/msg/BetterGamePad
-```
-
-### Run
-
-Connect the phone and computer to the same network, and enter the receiver's IP address in the controller app. Open separate terminals and source the workspace in each. Run one command per terminal:
-
-```bash
-# Terminal 1: receive gamepad input
-ros2 run dc_controller_legacy gamepad_default_legacy
-```
-
-```bash
-# Terminal 2: run teleoperation
-ros2 run omni_robot main_node
-```
-
-```bash
-# Terminal 3: observe the velocity command
-ros2 topic echo /cmd_vel
-```
-
-If your receiver package uses a different executable name, find it with `ros2 pkg executables dc_controller_legacy`.
+The timeout is checked before the callback replaces the previous reception time. Otherwise, the first packet after a long gap would erase the evidence of that gap. `publish_command()` places the selected values into `linear.x`, `linear.y`, and `angular.z`; the unused axes stay zero.
 
 ### Test
 
@@ -521,7 +338,7 @@ $$\sqrt{0.495^2+0.495^2}\approx0.7\ \mathrm{m/s}$$
 
 ### **DCLab Repositories and Course Sources**
 
-1. **Lydia Chheng (DCLab; `>_ terminal_gremlin`, `c-lydia`)**. _[Omni-robot teleoperation node](source/main.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
+1. **Lydia Chheng (DCLab; `>_terminal_gremlin`, `c-lydia`)**. _[Omni-robot teleoperation node](../source/main.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
 
    - _Course source_: Course teleoperation node for joystick mapping, command publication, stop state, and input timeout. The UDP gamepad receiver is a separate lab dependency with its own provenance below.
 

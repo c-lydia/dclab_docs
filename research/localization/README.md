@@ -1,6 +1,6 @@
 # Localization research
 
-Lab notes and exported PDFs are in `notes/`; source papers are in `papers/`.
+Notes, PDFs, and source papers for LiDAR localization.
 
 ## Lab notes
 
@@ -18,7 +18,4 @@ Lab notes and exported PDFs are in `notes/`; source papers are in `papers/`.
 | LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping | Tixiao Shan, Brendan Englot, Drew Meyers, Wei Wang, Carlo Ratti, Daniela Rus | [arXiv 2007.00258v3](papers/lio-sam-2007.00258v3.pdf) |
 | Monte Carlo Localization for Mobile Robots | Frank Dellaert, Dieter Fox, Wolfram Burgard, Sebastian Thrun | [PDF](papers/monte-carlo-localization.pdf) |
 
-Paper titles and authors follow the local PDF title pages. Version identifiers
-are retained from the original filenames where available.
-
-[Research and general references](../README.md) · [Repository guide](../../README.md)
+[Research](../README.md) · [References](../REFERENCES.md)

@@ -1,0 +1,20 @@
+digraph lesson {
+graph [bgcolor="white", pad="0.3", nodesep="0.5", ranksep="0.65", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF2FA", color="#273B62", fontname="DejaVu Sans", fontsize=15, margin="0.22,0.15"];
+edge [color="#405270", fontname="DejaVu Sans", fontsize=12, arrowsize=0.8];
+rankdir=TB;
+pad [label="Gamepad + UDP receiver\n/pad: BetterGamePad"];
+subgraph cluster_node {
+label="Teleop(Node) — ordinary ROS node"; color="#98A8C4"; style=rounded; fontsize=18;
+input [label="Input callback\nValidate axes + detect button edges\nCheck reception gap"];
+state [label="State + target + input timestamp\nTransition table / entry actions"];
+timer [label="20 Hz timer\nCheck watchdog + choose command"];
+gate [label="Final output decision\nTELEOP + fresh input?\nOtherwise ZERO", fillcolor="#D8F0E7"];
+input -> state; state -> timer; timer -> gate;
+input -> gate [label="stop event:\npublish zero now", color="#A33D3D"];
+}
+kin [label="/cmd_vel: Twist\nExisting inverse kinematics"];
+drive [label="Motor-command topic -> CAN driver\nMotor controller with its own watchdog"];
+pad -> input; gate -> kin; kin -> drive;
+
+}

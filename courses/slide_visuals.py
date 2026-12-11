@@ -1,7 +1,64 @@
 """Content-led layouts that retain the DC Lab template's typography and palette."""
 from pptx.util import Inches, Pt
-from latex_math import add_equation, math_text
+from latex_math import add_equation, math_text, font_path
+from functools import lru_cache
+from PIL import ImageFont
 
+
+
+@lru_cache(maxsize=64)
+def _measure_font(font, size, bold):
+    measure = ImageFont.truetype(font_path(font, bold), round(size * 4))
+    try:
+        axes = measure.get_variation_axes()
+        values = [700 if bold and axis['name'] == b'Weight' else axis['default'] for axis in axes]
+        measure.set_variation_by_axes(values)
+    except (OSError, AttributeError):
+        pass
+    return measure
+
+
+def _cell_height(value, width, size, font, bold=False):
+    """Estimate wrapped text with the same font and line spacing as the deck."""
+    measure = _measure_font(font, size, bold)
+    limit = width * 72 * .96
+    lines = 0
+    for paragraph in value.split('\n'):
+        line = ''
+        lines += 1
+        for word in paragraph.split():
+            candidate = (line + ' ' + word).strip()
+            if measure.getlength(candidate) / 4 <= limit:
+                line = candidate
+                continue
+            if line:
+                lines += 1
+            line = ''
+            for character in word:
+                if measure.getlength(line + character) / 4 > limit:
+                    lines += 1
+                    line = ''
+                line += character
+    return (lines * size * 1.22 + 4) / 72
+
+
+def matrix_geometry(item, font):
+    """Allocate space for wrapped cells; fail instead of exporting overlap."""
+    widths = item.get('column_widths', [2.8, 3.0, 5.4])
+    if len(widths) != 3 or any(width <= 0 for width in widths) or sum(widths) > 11.21:
+        raise ValueError('Matrix needs three positive widths totalling at most 11.2 inches')
+    x = .75
+    columns = []
+    for width in widths:
+        columns.append((x, width))
+        x += width + .3
+    for size in (18, 17, 16):
+        heights = [max(.52, max(_cell_height(str(value), width, size, font, k == 0)
+                               for k, (value, width) in enumerate(zip(row, widths))) + .12)
+                   for row in item['rows']]
+        if sum(heights) <= 3.30:
+            return columns, size, heights
+    raise ValueError(f"Split the table across slides: {item['title']}")
 
 def render(slide, item, root, t, add_image):
     kind = item['layout']
@@ -107,14 +164,15 @@ def render(slide, item, root, t, add_image):
         text(8.12,result_y+.22,4.35,.35,'DONE WHEN',12,t.CYAN,True,t.MONO)
         text(8.12,result_y+.64,4.35,1.8,item['done'],22,t.BLUE,True)
     elif kind == 'matrix':
-        columns = [(.75,2.0),(3.0,3.2),(6.55,6.0)]
+        columns, size, heights = matrix_geometry(item, t.SANS)
         for (x,w),label in zip(columns,item['headers']):
             text(x,2.28,w,.4,label,13,t.CYAN,True,t.MONO)
-        for j,row in enumerate(item['rows']):
-            y=2.95+j*.65
+        y = 2.95
+        for row, height in zip(item['rows'], heights):
             for k,((x,w),value) in enumerate(zip(columns,row)):
-                text(x,y,w,.6,value,18,t.BLUE if k==0 else t.INK,k==0)
-            t.line(slide,.75,y+.57,12.55,y+.57,t.RULE,.75)
+                text(x,y,w,height-.10,value,size,t.BLUE if k==0 else t.INK,k==0)
+            t.line(slide,.75,y+height-.04,12.55,y+height-.04,t.RULE,.75)
+            y += height
         note()
     elif kind == 'diagnostic':
         for x,w,label in [(.72,3.05,'YOU SEE'),(4.1,3.85,'PROBE NEXT'),(8.45,4.1,'WHAT IT TELLS YOU')]:

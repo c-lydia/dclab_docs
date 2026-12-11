@@ -21,12 +21,12 @@ def excerpt(start, end):
 def code_slide(title, code, takeaway, size=17):
     return slide(title, 'code', language='python', code=code,
                  code_size=size, takeaway=takeaway,
-                 notes='Excerpt from main.py. The handout contains the complete runnable file.')
+                 notes='Excerpt from main.py. The complete reference stays in source/main.py; implement the handout logic.')
 
 
 SPEC = {
-    'source': 'Teleoperation.md',
-    'handout_dir': '.',
+    'source': 'notes/Teleoperation.md',
+    'handout_dir': 'notes',
     'title': 'Teleoperation\nand E-Stop',
     'subtitle': 'Map joystick input to ROS velocity commands. Toggle stop with X.',
     'label': 'TELEOPERATION',
@@ -38,7 +38,7 @@ SPEC = {
             ('LATERAL', 'LEFT STICK / HORIZONTAL', 'Request motion along the robot y-axis.'),
             ('YAW', 'RIGHT STICK / HORIZONTAL', 'Request rotation about the robot z-axis.')]),
         slide('Use the ROS body frame', 'figure',
-              image='../omni_kinematic/figures/body_frame.svg',
+              image='../../omni_kinematic/figures/body_frame.svg',
               takeaway='+x forward, +y left, +z up; positive yaw is counterclockwise, viewed from above.',
               notes='The body-frame figure is shared with the omnidirectional kinematics lesson.'),
         calculation('Collect the commands into a body twist',
@@ -102,7 +102,7 @@ SPEC = {
                     'The numerator measures travel beyond the deadzone.',
                     'The denominator maps the remaining 0.90 of travel back to a full range.'),
         slide('Compare threshold and rescaled output', 'figure',
-              image='figures/deadzone_response.svg',
+              image='../figures/deadzone_response.svg',
               takeaway='Calculated filter response for d = 0.10. Rescaling removes the jump; clamping limits diagonal magnitude.'),
         calculation('Keep a diagonal within the speed limit',
                     r'r_{\mathrm{raw}}(1,1)=\sqrt{2}>1',
@@ -147,7 +147,7 @@ SPEC = {
                   ('Right horizontal', 'angular.z', 'Counterclockwise; right_analog_x above 128')],
               takeaway='Check the raw controller directions on /pad; gamepad field names are not robot axis names.'),
         slide('Trace the command through ROS 2', 'figure',
-              image='figures/slide_architecture.svg',
+              image='../figures/slide_architecture.svg',
               takeaway='The receiver decodes UDP; main.py publishes the chassis twist; existing drive nodes command the wheels.'),
         slide('Use the exact message interfaces', 'matrix',
               headers=['TOPIC', 'DIRECTION', 'MESSAGE TYPE'], rows=[
@@ -173,10 +173,10 @@ SPEC = {
                     'The 20 Hz timer checks even when the input callback stops running.',
                     'Use a monotonic clock; reconnection alone does not enable motion.'),
         slide('Follow the input callback', 'figure',
-              image='figures/slide_pad_flow.svg',
+              image='../figures/slide_pad_flow.svg',
               takeaway='Check the old input age before saving the new timestamp. Publish zero immediately when stopped.'),
         slide('Follow the periodic timer', 'figure',
-              image='figures/slide_timer_flow.svg',
+              image='../figures/slide_timer_flow.svg',
               takeaway='Every 0.05 seconds: check the input age, then publish zero or the stored command.'),
         slide('Why main.py does not need another lock', bullets=[
             'The subscription and timer share the default mutually exclusive callback group.',
@@ -198,7 +198,7 @@ SPEC = {
                   'Objects and ROS Using Callback Groups in the handout references.'),
         code_slide('main.py: normalize each analog byte',
                    excerpt('def normalize(raw):', 'def map_sticks('),
-                   'The complete single-file node is in the handout and source/main.py.', 17),
+                   'The separate reference is source/main.py; implement the focused handout logic.', 17),
         code_slide('main.py: apply the radial filter',
                    excerpt('    x, y, yaw = map(', '    if abs(yaw)'),
                    'Excerpt from map_sticks(): bound magnitude and preserve the original direction.', 18),
@@ -217,7 +217,7 @@ SPEC = {
         slide('Prepare the existing workspace', 'checklist', bullets=[
             'Use omni_robot_ws and the omni_robot package from the kinematics lesson.',
             'Add the provided custom_messages and dc_controller_legacy packages.',
-            'Put the complete teleop code in omni_robot/omni_robot/main.py.']),
+            'Write your own teleop node in omni_robot/omni_robot/main.py.']),
         slide('Register the interface and executable', 'code', language='python', code_size=17,
               code="# In setup.py, add to the existing console_scripts list:\n'main_node = omni_robot.main:main',\n\n# In custom_messages/CMakeLists.txt, include:\n#   \"msg/BetterGamePad.msg\"\n# in the existing rosidl_generate_interfaces(...) list.",
               takeaway='package.xml dependencies: rclpy, geometry_msgs, and custom_messages.'),

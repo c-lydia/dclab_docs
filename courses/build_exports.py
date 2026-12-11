@@ -32,6 +32,7 @@ from export_slides import COURSES
 from slide_visuals import render as render_visual
 from latex_math import equation_svg, math_text
 from course_references import reference_slides, render_references
+from course_exercises import implementation_slides
 
 CSS = (ROOT / 'course_notes.css').read_text()
 
@@ -142,6 +143,9 @@ def deck(md, spec, out):
         bg = source._element.cSld.bg
         if bg is not None:
             slide._element.cSld.insert(0, deepcopy(bg))
+        for shape in slide.shapes:
+            if shape.has_text_frame and 'terminal gremlin' in shape.text:
+                replace_text(shape, '>_terminal_gremlin (c-lydia ^_^)', 8)
         return slide
 
     def named(slide, prefix):
@@ -175,6 +179,8 @@ def deck(md, spec, out):
     replace_text(named(s, 'TEXT / [Crash course'), spec['title'], 34)
     replace_text(named(s, 'TEXT / [A practical'), spec['subtitle'])
     replace_text(named(s, 'TEXT / [Session 01]'), spec['label'])
+    t.txt(s, .67, 6.5, 6.5, .3, 'Lydia Chheng / >_terminal_gremlin / c-lydia',
+          11, t.MUTED, name='Course author')
     cover = spec.get('cover_image')
     if cover:
         picture(s, md.parent / cover)
@@ -186,7 +192,7 @@ def deck(md, spec, out):
             t.txt(s,8.3,y,4.4,.65,word,28,t.BLUE,True,font=t.MONO)
             t.line(s,8.3,y+.83,12.5,y+.83,t.RULE,1)
     s.notes_slide.notes_text_frame.text = f'Source: {md.name}\n' + spec.get(
-        'cover_notes', 'Full firmware and references are in the course handout.')
+        'cover_notes', 'Focused implementation logic and credited references are in the handout. Complete code stays in source/ or firmware/.')
 
     def canvas(dark=False):
         slide = clone(7 if dark else 17)
@@ -201,6 +207,8 @@ def deck(md, spec, out):
     # details stay synchronized with the handout on every rebuild.
     lesson_slides = [item for item in spec['slides']
                      if item['title'].strip().lower() not in ('reference', 'references')]
+    folder = md.relative_to(ROOT).parts[0]
+    lesson_slides += implementation_slides(folder)
     for i, item in enumerate(lesson_slides + reference_slides(md), 1):
         kind = item.get('layout', 'story')
         if kind == 'references':

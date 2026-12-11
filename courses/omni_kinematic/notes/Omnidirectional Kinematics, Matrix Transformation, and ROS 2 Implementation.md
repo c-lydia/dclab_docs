@@ -1,4 +1,4 @@
-By: >_ terminal_gremlin (c-lydia^_^)
+By: `>_terminal_gremlin` (`c-lydia^_^`)
 	Chheng Lydia
 
 ## Omnidirectional Kinematics
@@ -11,7 +11,7 @@ The chassis planar twist $V_b$ is defined as: $$V_b = \begin{bmatrix} v_x \\ v_y
 
 Where $v_x$ is forward/backward translation (m/s), $v_y$ is lateral strafing (m/s), and $\omega_z$ is yaw rotation (rad/s).
 
-![Body-frame axes and positive yaw viewed from above](figures/body_frame.svg)
+![Body-frame axes and positive yaw viewed from above](../figures/body_frame.svg)
 
 *Figure 1. Body-frame axes follow [ROS REP-103](https://www.ros.org/reps/rep-0103.html): positive x points forward, positive y points left, and positive yaw is counterclockwise viewed from above. The chassis outline is schematic.*
 
@@ -27,7 +27,7 @@ Where:
 - $l = \frac{66.2\text{ cm}}{2} = 0.331\text{ m}$ is the effective geometric chassis dimension.
 - $\frac{\sqrt{2}}{2}$ represents the directional projection coefficient for $45^\circ$ omnidirectional rollers.
 
-![Signed wheel-speed targets for separate forward, lateral, and yaw commands](figures/wheel_response.svg)
+![Signed wheel-speed targets for separate forward, lateral, and yaw commands](../figures/wheel_response.svg)
 
 *Figure 2. Calculated targets for the three commands used in the bench test, with all other chassis inputs zero. Values use the equations and dimensions above, before acceleration limiting. Wheel IDs 1–4 follow the equation order; the plot does not assign physical mounting positions.*
 
@@ -45,7 +45,7 @@ The rate-limited motor velocity $v_{\text{limited}}$ is updated as: $$v_{\text{l
 
 In distributed mobile robotics, host-to-robot communication over Wi-Fi or ROS 2 networks can experience latency or packet loss. To prevent uncontrolled runaway motion, the ROS 2 kinematics node implements a software watchdog interlock. If no new `/cmd_vel` message is received for more than $0.5\text{ seconds}$ ($500\text{ ms}$), the target chassis velocities $(v_x, v_y, \omega_z)$ automatically zero out. 
 
-![Illustrative acceleration-limited wheel command and command-timeout timeline](figures/slew_timeout.svg)
+![Illustrative acceleration-limited wheel command and command-timeout timeline](../figures/slew_timeout.svg)
 
 *Figure 3. Illustrative command sequence at 20 Hz with a 6 rad/s wheel target and a 15 rad/s² acceleration limit. Messages arrive every 0.10 s from 0.20 s through 1.00 s. With the strict age > 0.50 s timeout, the first stale control tick is at 1.55 s; the limited command reaches zero at 1.90 s. These are calculated command values, not measured wheel motion.*
 
@@ -69,7 +69,7 @@ The [legacy driver's `motor_callback()`](https://github.com/c-lydia/2027_robot/b
 2. **CAN Serialization:** `can_drive_c_node` listens to `/publish_motor`, packs the motor setpoints into raw CAN protocol frames, and dispatches them over `can0` at 1 Mbps to the lower-level STM32 motr driver
 3. **Telemetry:** the STM32 reads wheel encoders, run low-level PID velocity loops, and transmits measured wheel speeds back over CAN. `can_drive_c_node` parses incoming CAN frames and publishes `/encoder_feedback` as a `custom_messages/msg/EncoderFeedback`.
 
-![ROS 2 and SocketCAN command path with STM32 local feedback and encoder telemetry](figures/command_flow.svg)
+![ROS 2 and SocketCAN command path with STM32 local feedback and encoder telemetry](../figures/command_flow.svg)
 
 *Figure 4. Logical command and feedback paths. The kinematics node emits four motor commands per control cycle. The STM32 closes the wheel-velocity loop locally; `can_drive_c` returns encoder measurements through `/encoder_feedback`.*
 
@@ -88,203 +88,36 @@ The [legacy driver's `motor_callback()`](https://github.com/c-lydia/2027_robot/b
 - `can_id` (`uint8`): Physical CAN identifier for the target motor driver (`1` to `4`).
 - `goal` (`float32`): Rate-limited target angular velocity setpoint for the wheel ($\text{rad/s}$).
 
-## Impementation
+## Implementation
 
-### Preparation
+Package setup and run commands are in the [source README](../source/README.md).
 
-#### Create a workspace and the package
+### Inverse Kinematics Logic
 
-```bash
-mkdir -p ~/omni_robot_ws/src
-cd ~/omni_robot_ws/src
-ros2 pkg create --build-type ament_python omni_robot --dependencies rclpy geometry_msgs custom_messages
-```
+The separate reference is [inverse_kinematic.py](../source/inverse_kinematic.py). The central logic connects the model above to the measured output.
 
-#### Prepare your custom messages
+The ROS node connects `/cmd_vel` to `/publish_motor`. Its 0.05-second timer applies the matrix to the latest body twist, while a monotonic reception timestamp records how long that command has been held.
 
-Copy the provided package into your workspace inside `src`, then build the workspace
-
-```bash
-cd ~/omni_robot_ws
-colcon build
-```
-
-### Inverse Kinematics Node
-
-Now, get into `omni_kinematics/omni_kinematics/`, and create a file calles `inverse_kinematic.py`, and put the code blow into the file
+At each timer callback, substitute zero body velocity if input is missing or older than 0.50 seconds. Apply the matrix developed above, using wheel radius 0.0635 m and effective chassis dimension 0.331 m for the course example. Verify actual geometry and wheel order before running the robot.
 
 ```python
-#!/usr/bin/env python3 
-"""
-ROS 2 Omnidirectional Kinematic Publisher Node
-
-Converts 3-DoF chassis velocity commands (/cmd_vel) into individual motor speed setpoints published as custom MotorCommand messages (/publish_motor) for the C++ can_drive_c driver node.
-""" 
-
-import math
-import time
-from rclpy.node import Node
-from geometry_msgs.msg import Twist 
-from custom_messages.msg import MotorCommand 
-
-A_MAX = 15.0
-CMD_TIMEOUT_SEC = 0.5
-CONTROL_PERIOD_SEC = 0.05
-
-class InverseKinematic(Node): 
-	def __init__(self):
-		super().__init__('inverse_kinematic') 
-		self.cmd_vel_subscriber = self.create_subscription(Twist, '/cmd_vel', self.cmd_vel_callback, 10) 
-		self.kinematic_publisher = self.create_publisher(MotorCommand, '/publish_motor', 10)
-		self.l = (66.2 * 0.01)/2.0
-		self.r = (127.0 * 0.001)/2.0
-		
-		self.desired_vx = 0.0
-		self.desired_vy = 0.0
-		self.desired_wz = 0.0
-		
-		self.prev_cmd_time = self.get_clock().now()
-		self.prev_time = time.perf_counter()
-		self.prev_motor_speed = [0.0] * 4
-		
-		self.control_timer = self.create_timer(CONTROL_PERIOD_SEC, self.control_loop)
-		
-		self.get_logger().info('Kinematic Publisher Node successfully initialized.')
-		
-	def cmd_vel_callback(self, msg: Twist):
-		self.desired_vx = msg.linear.x
-		self.desired_vy = msg.linear.y
-		self.desired_wz = msg.angular.z
-		
-		self.prev_cmd_time = self.get_clock().now()
-		
-	def control_loop(self):
-		current_cmd_time = self.get_clock().now()
-		elapsed_time = (current_cmd_time - self.prev_cmd_time).nanoseconds/1e9
-	
-		if elapsed_time > CMD_TIMEOUT_SEC: 
-			vx, vy, wz = 0.0, 0.0, 0.0 
-		else: 
-			vx, vy, wz = self.desired_vx, self.desired_vy, self.desired_wz 
-	
-		desired_speeds = self.inverse_kinematic(vx, vy, wz) 
-		current_time = time.perf_counter()
-		dt = current_time - self.prev_time
-		self.prev_time = current_time
-	
-		if dt <= 0.0: 
-			dt = CONTROL_PERIOD_SEC 
-	
-		for i in range(4):
-			limited_speed = self.rate_limit(target_speeds[i], A_MAX, self.prev_motor_speed[i], dt) 
-			
-			motor_msg = MotorCommand() 
-			motor_msg.speedmode = True 
-			motor_msg.can_id = i + 1 
-			motor_msg.goal = limited_speed 
-			
-			self.kinematic_publisher.publish(motor_msg) 
-			
-			self.prev_motor_speed[i] = limited_speed
-
-	def inverse_kinematic(self, vx, vy, wz): 
-		k_trans = math.sqrt(2)/(2.0 * self.r)
-		k_rot = self.l/self.r 
-	
-		return [
-			(k_trans * (vx - vy)) - (k_rot * wz),
-			(k_trans * (vx + vy)) - (k_rot * wz),
-			(k_trans * (vx - vy)) + (k_rot * wz),
-			(k_trans * (vx + vy)) + (k_rot * wz)
-		] 
-	
-	def rate_limit(self, v, a_max, v_prev, dt): 	
-		dv_max = a_max * dt dv = v - v_prev 
-	
-		if abs(dv) > dv_max: 
-			if dv > 0:
-				dv = dv_max 
-			else:
-				dv = -dv_max 
-	
-		return v_prev + dv
-	
-def main():
-	rclpy.init()
-	inverse_kinematic = InverseKinematic() 
-	
-	try: 
-		rclpy.spin(inverse_kinematic)
-	except KeyboardInterrupt: 
-		pass 
-	finally: 
-		node.destroy_node() 
-		rclpy.shutdown() 
-		
-if __name__ == '__main__': 
-	main()
+k_trans = math.sqrt(2) / (2 * radius)
+k_rot = chassis_dimension / radius
+wheel_1 = k_trans * (vx - vy) - k_rot * wz
 ```
 
-After coding you need to update `setup.py` and `package.xml`, update these lines:
+The remaining rows give the other three wheel expressions. A rate limit bounds how much each wheel command can change over the actual elapsed time:
 
 ```python
-# setup.py
-# generatede code 
-maintainer = 'your_name'
-maintainer_email = 'your_email'
-description = 'your description (optional)'
-license = 'your license (optional)'
-# generated code
-entry_points={
-        'console_scripts': [
-            'inverse_kinematic_node = omni_robot.inverse_kinematic:main'
-        ],
-    },
-# generated code
+max_change = acceleration_limit * dt
+change = max(-max_change, min(max_change, target - previous))
+limited = previous + change
 ```
 
-and, these:
+At the example acceleration limit of 15.0 rad/s², a 0.05-second interval permits a 0.75 rad/s change. Each wheel retains its own previous output. Its `MotorCommand` carries `speedmode = True`, the matching `can_id`, and a `goal` in rad/s.
 
-```xml
-<!-- package.xml -->
-<!--generated code-->
-<description>your description (optional)</description>
-<maintainer email="your email">your name</maintainer>
-<license>your license (optional)</license>
+The timeout in this example zeros the target before rate limiting, so the wheel command ramps down. It is not an immediate emergency-stop path; the downstream controller needs its own stop and command-timeout behavior.
 
-<depend>rclpy</depend>
-<depend>custom_messages</depend>
-<depend>geometry_msgs</depend>
-<!--generated code-->
-```
-
-### Build and Test
-
-Now, in terminal, run
-
-```bash
-cd ~/omni_robot_ws
-colcon build
-source install/setup.bash
-```
-
-#### Test
-
-1. Put the robot on chairs, so all wheels rotate in the air
-2. Run the ROS 2 node
-
-```bash
-ros2 run omni_robot inverse_kinematic_node
-ros2 run can_drive_c can_drive_c_node
-```
-
-3. Send `Twist` message
-
-```bash
-ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5, y: 0.0, z: 0.0}}"
-ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: 0.5, z: 0.0}}"
-ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{angular: {z: 1.0}}"
-```
 
 ## References
 
@@ -328,7 +161,7 @@ ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{angular: {z: 1.0}}"
 
 ### **DCLab Repositories and Course Sources**
 
-1. **Lydia Chheng (DCLab; `>_ terminal_gremlin`, `c-lydia`)**. _[Omnidirectional kinematics teaching source](../source/slides.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
+1. **Lydia Chheng (DCLab; `>_terminal_gremlin`, `c-lydia`)**. _[Omnidirectional kinematics teaching source](../source/slides.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
 
    - _Course source_: The course's matrix convention, wheel order, command path, and accompanying explanations.
 

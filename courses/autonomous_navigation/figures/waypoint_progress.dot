@@ -1,0 +1,25 @@
+digraph lesson {
+graph [bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.45", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF2FA", color="#273B62", fontname="DejaVu Sans", fontsize=14, margin="0.18,0.13"];
+edge [color="#405270", fontname="DejaVu Sans", fontsize=11, arrowsize=0.8];
+rankdir=TB;
+load [label="Route accepted while IDLE\nIndex = 0; output = zero"];
+nav [label="AUTO / NAVIGATING\nError → limited body velocity", fillcolor="#D8F0E7"];
+settle [label="Inside position + heading tolerances\nOutput = zero; check measured motion"];
+arrive [label="AUTO / ARRIVED\nOutput = zero; wait for RT", fillcolor="#D8F0E7"];
+next [shape=diamond, label="Another waypoint?", fillcolor="#FFF7DD"];
+end [label="IDLE / WAITING\nRoute cleared; output = zero"];
+fault [label="Odometry fault → IDLE / FAULT\nPad timeout or X → ESTOP\nOutput = zero; retain current target", fillcolor="#FCE1DE"];
+load -> nav [label="new B [start guards]"];
+nav -> settle [label="pose in tolerance"];
+settle -> nav [label="pose leaves tolerance"];
+settle -> arrive [label="stationary across 0.30 s\nof advancing feedback"];
+arrive -> nav [label="pose drifts / motion resumes"];
+arrive -> next [label="new RT [arrival still valid]"];
+next -> nav [label="yes: index + 1\nzero on confirmation tick"];
+next -> end [label="no"];
+nav -> fault [label="feedback fault", color="#A33D3D"];
+arrive -> fault [style=dashed, color="#A33D3D"];
+legend [shape=note, label="B pauses AUTO; LB selects manual.\nResume rechecks the current target.\nStop / fault checks apply throughout.", fillcolor="#FFF7DD"];
+
+}

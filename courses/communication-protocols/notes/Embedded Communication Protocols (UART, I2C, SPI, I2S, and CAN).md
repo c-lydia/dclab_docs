@@ -1,4 +1,4 @@
-By: >_ terminal_gremlin (c-lydia ^_^)  
+By: `>_terminal_gremlin` (`c-lydia^_^`)
 Chheng Lydia
 
 ## Microcontroller Communication Interfaces
@@ -257,6 +257,8 @@ Use a compatible logic analyzer to inspect UART framing, I2C addresses and ACKs,
 
 ## Implementation: Communication Interfaces
 
+Each small experiment exposes one part of a communication interface: returned bytes, acknowledgements, clock timing, or a decoded frame. The separate [reference sketches](../firmware/) show the complete programs.
+
 ### Board and Pin Configuration
 
 Open Arduino IDE and select **ESP32 Dev Module** for the original ESP32-WROOM DevKit. These sketches were compiled with Arduino-ESP32 **3.3.10**. Open Serial Monitor at `115200` baud.
@@ -271,36 +273,11 @@ Use one example at a time. Power down and disconnect the robot's motor-driver an
 | I2S     | BCLK26, WS25, DOUT27        | Logic analyzer or compatible I2S DAC/amplifier |
 | CAN     | TX21 → TXD, RX22 ← RXD      | Two boards, two transceivers, terminated bus   |
 
-### UART Loopback Firmware
+### UART Loopback Logic
 
-With power off, connect `GPIO 17` to `GPIO 16` on one board. UART2 sends the test data; the USB serial connection displays the returned bytes. Upload [uart_loopback.ino](../firmware/uart_loopback/uart_loopback.ino).
+With power off, connect `GPIO 17` to `GPIO 16` on one board. UART2 sends the test data; the USB serial connection displays the returned bytes. The separate reference is [uart_loopback.ino](../firmware/uart_loopback/uart_loopback.ino).
 
-```cpp
-#include <Arduino.h>
-
-// Standalone ESP32-WROOM bench: jumper GPIO17 (TX) to GPIO16 (RX).
-HardwareSerial uartPort(2);
-uint32_t lastSend = 0;
-uint32_t sequence = 0;
-
-void setup() {
-  Serial.begin(115200);
-  uartPort.begin(115200, SERIAL_8N1, 16, 17);
-  Serial.println("UART loopback: TX17 -> RX16");
-}
-
-void loop() {
-  const uint32_t now = millis();
-  if (now - lastSend >= 1000) {
-    lastSend = now;
-    uartPort.printf("seq:%lu\n", (unsigned long)sequence++);
-  }
-  // Bounded work per pass; this is a byte echo, not a command parser.
-  for (uint8_t n = 0; n < 32 && uartPort.available(); ++n) {
-    Serial.write((uint8_t)uartPort.read());
-  }
-}
-```
+UART2 runs at 115200 baud on RX16/TX17. A numbered line sent once per second returns through the jumper, and available bytes pass to the USB serial monitor. Transmission and reception have separate timing: waiting for a whole line would unnecessarily block the rest of the scheduler.
 
 **Test**
 
@@ -308,48 +285,13 @@ void loop() {
 2. Power off, remove the jumper, and repeat. Returned lines should stop.
 3. Restore the jumper. This verifies the local UART path; a second device still needs matching settings and message parsing.
 
-### I2C Address Scanner Firmware
+### I2C Address Scanner Logic
 
-Connect the target to `SDA21`, `SCL22`, compatible power, and ground. Check pull-ups to 3.3 V. Upload [i2c_scan.ino](../firmware/i2c_scan/i2c_scan.ino).
+Connect the target to `SDA21`, `SCL22`, compatible power, and ground. Check pull-ups to 3.3 V. The separate reference is [i2c_scan.ino](../firmware/i2c_scan/i2c_scan.ino).
 
 The sketch probes ordinary seven-bit addresses `0x08` through `0x77`, one address per scheduled call. Use a known lab target; an address-only probe is not a universal device-identification command.
 
-```cpp
-#include <Arduino.h>
-#include <Wire.h>
-
-bool ready = false;
-uint8_t address = 0x08;
-uint16_t found = 0;
-uint32_t lastProbe = 0;
-
-void setup() {
-  Serial.begin(115200);
-  ready = Wire.begin(21, 22, 100000);  // SDA, SCL, Hz
-  Wire.setTimeOut(10);               // Bounds a stalled transaction.
-  Serial.println(ready ? "I2C scan 0x08..0x77" : "I2C init failed");
-}
-
-void loop() {
-  if (!ready) return;
-  const uint32_t now = millis();
-  if (now - lastProbe < 20) return;
-  lastProbe = now;
-  Wire.beginTransmission(address);
-  const uint8_t status = Wire.endTransmission();
-  if (status == 0) {
-    Serial.printf("ACK at 0x%02X\n", address);
-    ++found;
-  } else if (status != 2) {
-    Serial.printf("0x%02X error %u\n", address, status);
-  }
-  if (++address > 0x77) {
-    Serial.printf("Scan complete: %u responding addresses\n", found);
-    address = 0x08;
-    found = 0;
-  }
-}
-```
+Each probe begins and ends a transmission to one address. A zero status indicates acknowledgement, so the printed result tells us that something responded there. It does not identify a device model or establish that its sensor data is correct.
 
 **Test**
 
@@ -357,40 +299,14 @@ void loop() {
 2. Compare it with the device's datasheet and address-pin setting.
 3. Check that the address responds consistently. An ACK confirms a response, not the accuracy of sensor data.
 
-### SPI Loopback Firmware
+### SPI Loopback Logic
 
-With no peripheral attached, connect `MOSI23` to `MISO19`. The example uses `SCK18`, `CS27`, 1 MHz, mode 0, and MSB-first order. Upload [spi_loopback.ino](../firmware/spi_loopback/spi_loopback.ino).
+With no peripheral attached, connect `MOSI23` to `MISO19`. The example uses `SCK18`, `CS27`, 1 MHz, mode 0, and MSB-first order. The separate reference is [spi_loopback.ino](../firmware/spi_loopback/spi_loopback.ino).
 
-```cpp
-#include <Arduino.h>
-#include <SPI.h>
+A transaction frames one exchange: CS goes LOW, eight clock pulses transfer a known byte, then CS returns HIGH. With MOSI connected to MISO, the received byte should equal the transmitted byte. This isolates signal timing from a real peripheral's command format.
 
-// Standalone bench: jumper MOSI23 to MISO19. CS27 has no target attached.
-constexpr int CS_PIN = 27;
-uint32_t lastTransfer = 0;
-uint8_t sent = 0x55;
-
-void setup() {
-  Serial.begin(115200);
-  pinMode(CS_PIN, OUTPUT);
-  digitalWrite(CS_PIN, HIGH);
-  SPI.begin(18, 19, 23, CS_PIN);  // SCK, MISO, MOSI, CS
-  Serial.println("SPI loopback: MOSI23 -> MISO19");
-}
-
-void loop() {
-  const uint32_t now = millis();
-  if (now - lastTransfer < 500) return;
-  lastTransfer = now;
-  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
-  digitalWrite(CS_PIN, LOW);
-  const uint8_t received = SPI.transfer(sent);
-  digitalWrite(CS_PIN, HIGH);
-  SPI.endTransaction();
-  Serial.printf("TX:%02X RX:%02X %s\n", sent, received,
-                sent == received ? "PASS" : "FAIL");
-  sent = (sent == 0x55) ? 0xAA : 0x55;
-}
+```text
+begin transaction -> CS low -> transfer byte -> CS high -> end transaction
 ```
 
 **Test**
@@ -399,54 +315,13 @@ void loop() {
 2. If available, observe CS and the eight clock pulses for each byte.
 3. Test a real peripheral separately with its required commands and timing. The loopback jumper bypasses those requirements.
 
-### I2S Sample Generation Firmware
+### I2S Sample Generation Logic
 
-Upload [i2s_tone.ino](../firmware/i2s_tone/i2s_tone.ino). Connect a compatible logic analyzer to `BCLK26`, `WS25`, `DOUT27`, and ground.
+The separate reference is [i2s_tone.ino](../firmware/i2s_tone/i2s_tone.ino). Connect a compatible logic analyzer to `BCLK26`, `WS25`, `DOUT27`, and ground.
 
 For listening, use an I2S DAC/amplifier with suitable power and speaker wiring. Connect the three signals to its BCLK, WS/LRCLK, and digital input. Do not connect a speaker directly to DOUT. This sketch supplies no MCLK, so the audio device must support that configuration.
 
-```cpp
-#include <Arduino.h>
-#include <ESP_I2S.h>
-
-I2SClass audio;
-constexpr uint32_t SAMPLE_RATE = 16000;
-constexpr size_t FRAMES = 128;
-int16_t pcm[FRAMES * 2];  // Interleaved left, right; 16-bit slots.
-bool ready = false;
-uint32_t phase = 0;
-
-void setup() {
-  Serial.begin(115200);
-  audio.setPins(26, 25, 27);  // BCLK, WS, DOUT; no DIN or MCLK.
-  ready = audio.begin(I2S_MODE_STD, SAMPLE_RATE,
-                      I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);
-  Serial.println(ready ? "I2S: 16 kHz stereo, 1 kHz test tone"
-                       : "I2S init failed");
-}
-
-void loop() {
-  if (!ready) return;
-  for (size_t i = 0; i < FRAMES; ++i) {
-    const int16_t value = (phase < 8) ? 1000 : -1000;
-    pcm[2 * i] = value;
-    pcm[2 * i + 1] = value;
-    phase = (phase + 1) % 16;
-  }
-  // Writes can wait for DMA space. Run audio in its own task in a robot.
-  const uint8_t *bytes = reinterpret_cast<const uint8_t *>(pcm);
-  size_t offset = 0;
-  while (offset < sizeof(pcm)) {
-    const size_t written = audio.write(bytes + offset, sizeof(pcm) - offset);
-    if (written == 0) {
-      Serial.println("I2S write failed; restart after checking configuration");
-      ready = false;
-      return;
-    }
-    offset += written;
-  }
-}
-```
+The known waveform contains +1000 for eight frames, then −1000 for eight frames, with the same sample in both stereo slots. At 16 kHz, that 16-frame cycle produces a 1 kHz square wave. Phase continues across buffer boundaries; restarting the pattern on each write would make the waveform depend on buffer size. The accepted byte count reveals whether the full buffer reached the interface.
 
 **Test**
 
@@ -454,81 +329,21 @@ void loop() {
 2. Decode standard I2S with 16-bit stereo slots and the one-bit offset after WS.
 3. Expect +1000 for eight frames and −1000 for eight frames on both channels. The 16-frame pattern gives a 1 kHz square wave at the 16 kHz sample rate.
 
-### CAN Counter Firmware
+### CAN Counter Logic
 
 Connect each ESP32 to its transceiver: `TX21` to TXD and `RX22` to RXD. Join the two transceivers through a terminated CANH/CANL bus with a suitable reference. Both nodes use 500 kbit/s in normal mode.
 
-Upload [can_counter.ino](../firmware/can_counter/can_counter.ino) with `CAN_SENDER` set to 1 on the sender and 0 on the receiver. This example uses the classic `driver/twai.h` API available in Arduino-ESP32 3.3.10; keep that API consistent within the example.
+The sender and receiver have different roles. The separate [can_counter.ino](../firmware/can_counter/can_counter.ino) reference selects these roles with `CAN_SENDER` set to 1 or 0. This example uses the classic `driver/twai.h` API available in Arduino-ESP32 3.3.10; keep that API consistent within the example.
 
 The sender uses standard ID `0x123` and a two-byte unsigned counter, high byte first. For example, `0x01 0x02` represents 258. The receiver checks frame type, identifier, and length before decoding.
 
+An incrementing counter makes missing or repeated data visible. The sender packs it into two bytes under standard ID `0x123`. The receiver decodes only a data frame with the expected identifier and length; a different frame has a different meaning even if it contains two bytes.
+
 ```cpp
-#include <Arduino.h>
-#include <driver/twai.h>
-
-// Two ESP32-WROOM boards, each with a 3.3-V-compatible CAN transceiver.
-// Build once with true (sender), once with false (receiver).
-#ifndef CAN_SENDER
-#define CAN_SENDER 1
-#endif
-constexpr bool SEND_COUNTER = CAN_SENDER != 0;
-bool ready = false;
-uint32_t lastSend = 0;
-uint16_t counter = 0;
-
-void setup() {
-  Serial.begin(115200);
-  twai_general_config_t general =
-      TWAI_GENERAL_CONFIG_DEFAULT(GPIO_NUM_21, GPIO_NUM_22, TWAI_MODE_NORMAL);
-  general.alerts_enabled = TWAI_ALERT_TX_SUCCESS | TWAI_ALERT_TX_FAILED |
-                          TWAI_ALERT_BUS_OFF | TWAI_ALERT_RX_QUEUE_FULL;
-  twai_timing_config_t timing = TWAI_TIMING_CONFIG_500KBITS();
-  twai_filter_config_t filter = TWAI_FILTER_CONFIG_ACCEPT_ALL();
-  esp_err_t error = twai_driver_install(&general, &timing, &filter);
-  if (error == ESP_OK) error = twai_start();
-  ready = error == ESP_OK;
-  Serial.printf("CAN init: %s; role: %s\n", esp_err_to_name(error),
-                SEND_COUNTER ? "sender" : "receiver");
-}
-
-void loop() {
-  if (!ready) return;
-  uint32_t alerts = 0;
-  if (twai_read_alerts(&alerts, 0) == ESP_OK) {
-    if (alerts & TWAI_ALERT_TX_SUCCESS) Serial.println("TX acknowledged");
-    if (alerts & TWAI_ALERT_TX_FAILED) Serial.println("TX failed");
-    if (alerts & TWAI_ALERT_RX_QUEUE_FULL) Serial.println("RX queue full");
-    if (alerts & TWAI_ALERT_BUS_OFF) {
-      Serial.println("BUS OFF: inspect wiring/rate/termination, then reset");
-      ready = false;  // Explicit bench recovery; no endless retry loop.
-      return;
-    }
-  }
-  const uint32_t now = millis();
-  if (SEND_COUNTER && now - lastSend >= 1000) {
-    lastSend = now;
-    twai_message_t message = {};
-    message.identifier = 0x123;  // Standard data frame: extd and rtr remain 0.
-    message.data_length_code = 2;
-    message.data[0] = uint8_t(counter >> 8);
-    message.data[1] = uint8_t(counter);
-    const esp_err_t result = twai_transmit(&message, 0);
-    if (result == ESP_OK) {
-      Serial.printf("Queued counter %u\n", counter++);
-    } else {
-      Serial.printf("Queue error: %s\n", esp_err_to_name(result));
-    }
-  }
-  twai_message_t received = {};
-  for (uint8_t n = 0; n < 8 && twai_receive(&received, 0) == ESP_OK; ++n) {
-    if (!received.extd && !received.rtr && received.identifier == 0x123 &&
-        received.data_length_code == 2) {
-      const uint16_t value = (uint16_t(received.data[0]) << 8) | received.data[1];
-      Serial.printf("RX ID:123 counter:%u\n", value);
-    }
-  }
-}
+uint16_t counter = (uint16_t(data[0]) << 8) | uint16_t(data[1]);
 ```
+
+A successful local transmit request only establishes that the driver accepted the frame. Acknowledgement and the peer's decoded counter provide evidence that it crossed the bus.
 
 **Test**
 
@@ -545,9 +360,9 @@ The robot already uses `GPIO 16/17` for the right encoder, `GPIO 18/19` for moto
 
 ### Communication Task Timing
 
-Keep the complete motor, battery, encoder, and heartbeat firmware as the starting point. Receive into a bounded buffer or queue, validate a complete message, and publish the latest valid command or measurement.
+Communication adds work to the scheduler already serving motion, battery sensing, encoders, and heartbeat. A bounded buffer separates arriving bytes from the moment a complete message becomes a valid command or measurement.
 
-Keep sensor transactions and printing out of the fast motion task where possible. Give continuous audio its own task. Compare execution time and late updates before and after adding each interface, as in the task-scheduler lesson.
+Sensor transactions, printing, and continuous audio have different timing needs from the fast motion task. Execution time and late-update measurements show whether the added work is delaying control, using the same observations introduced in the scheduler lesson.
 
 ## Debugging
 
@@ -621,7 +436,7 @@ Keep sensor transactions and printing out of the fast motion task where possible
 
 ### **DCLab Repositories and Course Sources**
 
-1. **Lydia Chheng (DCLab; `>_ terminal_gremlin`, `c-lydia`)**. _[Communication protocol firmware](../firmware)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
+1. **Lydia Chheng (DCLab; `>_terminal_gremlin`, `c-lydia`)**. _[Communication protocol firmware](../firmware)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
 
    - _Course source_: Standalone UART, I2C, SPI, I2S, and CAN examples supplied with this course.
 

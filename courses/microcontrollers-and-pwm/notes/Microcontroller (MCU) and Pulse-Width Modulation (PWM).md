@@ -1,5 +1,5 @@
-By: >_ terminal gremlin (c-lydia ^-^)  
-Chheng Lydiya
+By: `>_terminal_gremlin` (`c-lydia^_^`)
+Chheng Lydia
 
 ## Why Control System needs Electronics
 
@@ -87,7 +87,7 @@ A multimeter in DC voltage mode usually shows an approximate average of PWM. It 
 
 ## Implementation: PWM Generation
 
-### How to wire components
+### The LED Circuit
 
 1. Insert the ESP32 DevKit into the breadboard, straddling the center divider so pins on opposite sides do not short together
 2. Locate `GPIO 18` and `GND` on the ESP32 pinout diagram
@@ -105,131 +105,26 @@ Keep USB and other power disconnected during these checks:
 2. Check that the LED has its 330 Ω series resistor and the correct polarity.
 3. Check for accidental shorts between `3V3` and `GND`. Investigate a persistent near-zero resistance before applying power; board resistance readings can change as capacitors charge.
 
-### Firmware
+### PWM Update Logic
 
-Open Arduino IDE, select **Tools > Board > esp32 > ESP32 Dev Module**, and upload the following firmware sketch:
+The separate reference is [pwm_demo.ino](../firmware/pwm_demo/pwm_demo.ino). The central logic connects the model above to the measured output.
 
-```cpp
-#include <Arduino.h>
+There are two time scales in this example: the hardware switches GPIO 18 at 20 kHz, while the program changes its 8-bit duty every 20 ms. Changing the ramp interval changes how quickly the LED brightens, without changing the carrier frequency. The separate reference includes the LEDC setup for the installed Arduino-ESP32 version.
 
-// Hardware pin and LEDC configuration constants
-const uint8_t PWM_OUTPUT_PIN = 18;       // GPIO connected to the LED or driver input
-const uint32_t PWM_FREQUENCY = 20000;    // 20 kHz ultrasonic PWM carrier
-const uint8_t PWM_RESOLUTION = 8;        // 8-bit duty resolution: 0-255 counts
-const uint8_t LEDC_CHANNEL = 0;           // Hardware LEDC channel index
+The ramp needs a duty value and a direction. At each scheduled update, add the direction, clamp at 0 or 255, and reverse direction at an endpoint. Keep the arithmetic signed until after clamping so decrementing zero cannot wrap to 255.
 
-// Non-blocking acceleration ramp timing
-const uint32_t RAMP_INTERVAL_MS = 20;    // Update duty every 20 ms: 50 Hz ramp loop
-
-// PWM state variables
-uint8_t current_duty_count = 0;           // Current PWM duty value: 0-255
-int8_t ramp_direction = 1;                // +1 accelerates, -1 decelerates
-
-// Initialize the ESP32 LEDC hardware PWM peripheral
-bool initHardwarePWM() {
-  return ledcAttachChannel(
-    PWM_OUTPUT_PIN,
-    PWM_FREQUENCY,
-    PWM_RESOLUTION,
-    LEDC_CHANNEL
-  );
-}
-
-// Write an 8-bit duty value to the PWM output
-void setHardwarePWM(uint8_t duty_count) {
-  ledcWrite(PWM_OUTPUT_PIN, duty_count);
-}
-
-// Arduino initialization function
-void setup() {
-  // Start the USB serial console for diagnostics
-  Serial.begin(115200);
-  delay(500); // Allow the serial interface to initialize
-
-  // Configure the PWM output pin
-  pinMode(PWM_OUTPUT_PIN, OUTPUT);
-  digitalWrite(PWM_OUTPUT_PIN, LOW);
-
-  Serial.println("PWM DRIVER");
-
-  // Initialize the hardware LEDC PWM peripheral
-  if (!initHardwarePWM()) {
-    Serial.println("[FATAL ERROR] Failed to initialize LEDC hardware");
-
-    // Stop here if PWM initialization fails
-    while (true) {
-      delay(1000);
-    }
-  }
-
-  // Start with the output disabled
-  setHardwarePWM(0);
-
-  Serial.printf(
-    "[STATUS] Hardware LEDC Peripheral Initialized\n"
-    "GPIO Pin: %u\n"
-    "Frequency: %lu Hz\n"
-    "Resolution: %u-bit\n",
-    PWM_OUTPUT_PIN,
-    PWM_FREQUENCY,
-    PWM_RESOLUTION
-  );
-
-  Serial.println("[STATUS] Starting non-blocking acceleration ramp");
-}
-
-// Main Arduino loop
-void loop() {
-  // This timestamp allows the loop to remain non-blocking
-  static uint32_t previous_ramp_time_ms = 0;
-
-  const uint32_t current_time_ms = millis();
-
-  // Unsigned subtraction remains correct when millis() rolls over
-  if ((uint32_t)(current_time_ms - previous_ramp_time_ms) >=
-      RAMP_INTERVAL_MS) {
-
-    // Advance on the intended timing grid instead of resetting to current time
-    previous_ramp_time_ms += RAMP_INTERVAL_MS;
-
-    // Apply the current duty value to the hardware PWM peripheral
-    setHardwarePWM(current_duty_count);
-
-    // Reverse direction at the endpoints of the ramp
-    if (current_duty_count == 255) {
-      ramp_direction = -1; // Begin deceleration
-    } else if (current_duty_count == 0) {
-      ramp_direction = 1;  // Begin acceleration
-    }
-
-    // Update the duty count without allowing unsigned underflow
-    current_duty_count = static_cast<uint8_t>(
-      static_cast<int16_t>(current_duty_count) + ramp_direction
-    );
-
-    // Print occasional diagnostic information
-    if ((current_duty_count % 50) == 0) {
-      const float duty_percent =
-        (current_duty_count / 255.0f) * 100.0f;
-
-      // This is the theoretical average voltage at the GPIO pin.
-      // It is not the motor voltage when a motor driver is used.
-      const float average_gpio_voltage =
-        (current_duty_count / 255.0f) * 3.3f;
-
-      Serial.printf(
-        "[DRIVER] Duty: %3u / 255 (%5.1f%%) | "
-        "Theoretical GPIO average: %5.3f V\n",
-        current_duty_count,
-        duty_percent,
-        average_gpio_voltage
-      );
-    }
-  }
-}
+```text
+if ramp interval has elapsed:
+    duty = duty + direction
+    if duty >= 255: duty = 255; direction = -1
+    if duty <= 0:   duty = 0;   direction = +1
+    write hardware PWM duty
 ```
 
-### Verify data
+Duty percentage is `100 * duty / 255`, and the theoretical GPIO average is `3.3 * duty / 255`, with floating-point arithmetic. Slower telemetry makes those quantities readable without tying the PWM update to serial printing.
+
+
+### Brightness and Average Voltage
 
 1. Connect USB and open the Serial Monitor at `115200` baud.
 2. Confirm that the LED brightens and dims as the duty value changes.
@@ -268,7 +163,7 @@ When hardware outputs do not match expectations, follow these instructions:
 
    - _Chapters 3–4_: board bring-up, datasheets, GPIO, timers, and PWM; background for connecting firmware to hardware and checking LED outputs.
 
-2. **Thomas C. Hayes and Paul Horowitz**. _[The Art of Electronics: Student Manual](https://physics.bu.edu/adlab_and_elab/wp-content/uploads/2023/03/Thomas-C.-Hayes-Paul-Horowitz-The-Art-of-Electronics-Student-Manual-Cambridge-University-Press-1989.pdf)_.
+2. **Thomas C. Hayes and Paul Horowitz**. _[The Art of Electronics — companion manual](https://physics.bu.edu/adlab_and_elab/wp-content/uploads/2023/03/Thomas-C.-Hayes-Paul-Horowitz-The-Art-of-Electronics-Student-Manual-Cambridge-University-Press-1989.pdf)_.
 
    - _Basic-circuit and laboratory material_: voltage, current, resistor networks, diodes, and measurement techniques; background for LED wiring and bench checks.
 
@@ -302,7 +197,7 @@ When hardware outputs do not match expectations, follow these instructions:
 
 ### **DCLab Repositories and Course Sources**
 
-1. **Lydia Chheng (DCLab; `>_ terminal_gremlin`, `c-lydia`)**. _[Microcontroller and PWM course source](../source/build_slides.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
+1. **Lydia Chheng (DCLab; `>_terminal_gremlin`, `c-lydia`)**. _[Microcontroller and PWM course source](../source/build_slides.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
 
    - _Course source_: Local teaching sequence and the linked circuit figures for the MCU/PWM lesson.
 

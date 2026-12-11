@@ -1,7 +1,7 @@
 """Teaching decks in lesson order, using the shared DC Lab slide template.
 
 Keep explanations, worked examples, wiring, firmware walkthroughs, bench checks,
-and debugging in sequence. Full uploadable firmware remains in the handouts.
+and debugging in sequence. Complete reference programs remain in source/ or firmware/; handouts teach focused logic.
 Code slides are labelled excerpts; speaker notes retain their source context.
 """
 
@@ -9,8 +9,12 @@ from control_system.source.slides import SPEC as CONTROL_SYSTEM_SPEC
 from omni_kinematic.source.slides import SPEC as OMNI_KINEMATIC_SPEC
 from teleoperation.source.slides import SPEC as TELEOPERATION_SPEC
 from odometry.source.slides import SPEC as ODOMETRY_SPEC
+from state_machine.source.slides import SPEC as STATE_MACHINE_SPEC
+from autonomous_navigation.source.slides import SPEC as AUTONOMOUS_NAVIGATION_SPEC
 
-COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
+COURSES = {'autonomous_navigation': AUTONOMOUS_NAVIGATION_SPEC,
+          'state_machine': STATE_MACHINE_SPEC,
+          'control_system': CONTROL_SYSTEM_SPEC,
           'odometry': ODOMETRY_SPEC,
           'omni_kinematic': OMNI_KINEMATIC_SPEC,
           'teleoperation': TELEOPERATION_SPEC,
@@ -330,9 +334,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                           'code_size': 17,
                                           'takeaway': 'The pin, frequency, resolution, and channel are '
                                                       'configured once.',
-                                          'notes': 'Exact executable excerpt from the full course firmware; '
-                                                   'surrounding declarations and setup remain in the '
-                                                   'handout.',
+                                          'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                           'layout': 'code'},
                                          {'title': 'Write a duty command',
                                           'bullets': [],
@@ -342,9 +344,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                           'code_size': 17,
                                           'takeaway': 'The peripheral continues generating pulses after this '
                                                       'function returns.',
-                                          'notes': 'Exact executable excerpt from the full course firmware; '
-                                                   'surrounding declarations and setup remain in the '
-                                                   'handout.',
+                                          'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                           'layout': 'code'},
                                          {'title': 'Start with a known output',
                                           'bullets': ['Configure GPIO 18 as an output and start LOW.',
@@ -367,8 +367,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                           'code_size': 17,
                                           'takeaway': 'Timing excerpt; the full loop also updates the ramp '
                                                       'and prints diagnostics.',
-                                          'notes': 'Teaching excerpt; use the complete course firmware for '
-                                                   'upload.',
+                                          'notes': 'Teaching excerpt; implement the program and compare with the separate reference.',
                                           'layout': 'code'},
                                          {'title': 'Reverse the ramp at its endpoints',
                                           'bullets': [],
@@ -380,9 +379,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                           'code_size': 17,
                                           'takeaway': 'Change direction before updating the unsigned duty '
                                                       'value.',
-                                          'notes': 'Exact executable excerpt from the full course firmware; '
-                                                   'surrounding declarations and setup remain in the '
-                                                   'handout.',
+                                          'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                           'layout': 'code'},
                                          {'title': 'Prediction and measurement are different',
                                           'bullets': ['The serial output calculates an average from the duty '
@@ -403,7 +400,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                           'bullets': ['Select ESP32 Dev Module in Arduino IDE and upload.',
                                                       'Open Serial Monitor at 115200 baud.',
                                                       'Watch the LED brighten and dim with the duty ramp.'],
-                                          'takeaway': 'The complete sketch is in the accompanying notes PDF.',
+                                          'takeaway': 'Write your sketch from the handout logic; the complete reference stays in firmware/.',
                                           'notes': 'Source: course handout. Discuss the observation before '
                                                    'moving to the next step.',
                                           'layout': 'checklist'},
@@ -493,17 +490,8 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                       'the HIGH voltage.',
                                                       'Choose the instrument that could prove the PWM '
                                                       'frequency.'],
-                                          'takeaway': 'Keep the complete sketch and wiring diagram beside '
-                                                      'the bench.',
-                                          'notes': 'Why does a motor need a driver while this LED uses a '
-                                                   'resistor?\n'
-                                                   'What differs between PWM frequency and duty?\n'
-                                                   'Which measurement would require a scope instead of a '
-                                                   'meter?\n'
-                                                   'Keep the complete sketch and wiring diagram beside the '
-                                                   'bench.\n'
-                                                   'Source: course handout. Discuss the observation before '
-                                                   'moving to the next step.',
+                                          'takeaway': 'Keep your own sketch and the verified wiring diagram beside the bench.',
+                                          'notes': 'Why does a motor need a driver while this LED uses a resistor?\nWhat differs between PWM frequency and duty?\nWhich measurement would require a scope instead of a meter?\nKeep your own sketch and the verified wiring diagram beside the bench.\nSource: course handout. Discuss the observation before moving to the next step.',
                                           'layout': 'checklist'}],
                               'closing': (None, 'What would you measure next?'),
                               'cover_image': '../figures/microcontroller.webp'},
@@ -830,9 +818,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                             'code_size': 17,
                                             'takeaway': 'Prime the filter with the first measurement rather '
                                                         'than starting at zero.',
-                                            'notes': 'Exact executable excerpt from the full course '
-                                                     'firmware; surrounding declarations and setup remain in '
-                                                     'the handout.',
+                                            'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                             'layout': 'code'},
                                            {'title': 'Read the pin and undo the divider',
                                             'bullets': [],
@@ -845,9 +831,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                     '}',
                                             'code_size': 17,
                                             'takeaway': 'Millivolts → volts → reconstructed battery voltage.',
-                                            'notes': 'Exact executable excerpt from the full course '
-                                                     'firmware; surrounding declarations and setup remain in '
-                                                     'the handout.',
+                                            'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                             'layout': 'code'},
                                            {'title': 'Work through a battery-voltage example',
                                             'bullets': ['Measured pin voltage: $2670\\,\\mathrm{mV}=2.670\\,\\mathrm{V}$.',
@@ -904,8 +888,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                     '  ((1.0f - FILTER_ALPHA) * filtered_battery_voltage);',
                                             'code_size': 17,
                                             'takeaway': 'Exact filter expression from updateBatterySensing(); $\\alpha$ is 0.15.',
-                                            'notes': 'Teaching excerpt; use the complete course firmware for '
-                                                     'upload.',
+                                            'notes': 'Teaching excerpt; implement the program and compare with the separate reference.',
                                             'layout': 'code'},
                                            {'title': 'Which trace would you trust during a drop?',
                                             'bullets': ['Lower $\\alpha$ makes a smoother trace but reacts more slowly.',
@@ -996,7 +979,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                        ('INTEGRATED SKETCH',
                                                         'Stop + inhibit',
                                                         'Also prevent motor drive at low voltage.')]},
-                                           {'title': 'Wire and upload',
+                                           {'title': 'Wire and run your battery monitor',
                                             'bullets': ['Follow the power-system diagrams in the notes.',
                                                         'Check both rails, divider output, and common '
                                                         'ground.',
@@ -1387,8 +1370,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                {'title': 'Lift the wheels before the first command',
                                 'bullets': ['Verify common ground and inspect for shorts with power off.',
                                             'Confirm the 5 V logic input and 6 V motor rail.',
-                                            'Make sure the wheels can turn freely before uploading the '
-                                            'demo.'],
+                                            'Make sure the wheels can turn freely before running your program.'],
                                 'takeaway': '',
                                 'notes': 'Power off: inspect common ground and check for shorts.\n'
                                          'Confirm Buck 1 = 5 V and Buck 2 = 6 V.\n'
@@ -1417,8 +1399,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                 'code_size': 17,
                                 'takeaway': 'The high-level command delegates to separate left and right '
                                             'channel functions.',
-                                'notes': 'Exact executable excerpt from the full course firmware; '
-                                         'surrounding declarations and setup remain in the handout.',
+                                'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                 'layout': 'code'},
                                {'title': 'Apply a positive left command',
                                 'bullets': [],
@@ -1431,7 +1412,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                 'code_size': 17,
                                 'takeaway': 'Positive-command branch from setLeftMotorSpeed(); the full '
                                             'function also handles reverse and zero.',
-                                'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                 'layout': 'code'},
                                {'title': 'Apply a negative left command',
                                 'bullets': [],
@@ -1442,7 +1423,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                 'code_size': 17,
                                 'takeaway': 'The sign selects direction; the PWM write receives the positive '
                                             'magnitude.',
-                                'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                 'layout': 'code'},
                                {'title': 'Read the open-loop demonstration',
                                 'bullets': ['The original lesson cycles forward, reverse, turn, and stop.',
@@ -1503,7 +1484,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                            ('INTEGRATED SKETCH',
                                             'Calibrated mV',
                                             'Uses analogReadMilliVolts().')]},
-                               {'title': 'Use the integrated sketch for guarded reversals',
+                               {'title': 'Implement guarded motor reversals',
                                 'bullets': ['The encoder firmware starts stopped and accepts f, r, and s.',
                                             'It requires a stop before a new manual direction command.',
                                             'Its automatic sequence includes a stop interval and low-battery '
@@ -1516,7 +1497,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                           ('WAIT', 'LET WHEELS STOP', 'Do not reverse while moving.'),
                                           ('r', 'REVERSE', 'Request the next manual direction.')]},
                                {'title': 'Upload and observe',
-                                'bullets': ['Use the complete motor-drive sketch in the notes.',
+                                'bullets': ['Implement the motor-drive logic in your own sketch; compare with firmware/.',
                                             'Check that direction changes match the commands.',
                                             'Observe how increasing duty changes motion.'],
                                 'takeaway': '',
@@ -1688,7 +1669,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                            '    previous_time += INTERVAL;\n'
                                            '    execute_task();\n'
                                            '}',
-                                   'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                   'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                    'layout': 'code'},
                                   {'title': 'Two timestamp updates, two schedules',
                                    'bullets': ['previous = now schedules from the actual execution time.',
@@ -1765,7 +1746,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                    'code_size': 17,
                                    'takeaway': 'Illustrative arithmetic example; avoid testing now >= '
                                                'previous + interval.',
-                                   'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                   'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                    'layout': 'code'},
                                   {'title': 'Cooperative tasks return quickly',
                                    'bullets': ['Check whether a task is due.',
@@ -1818,7 +1799,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                    'code_size': 17,
                                    'takeaway': 'The full firmware uses these intervals for motion, '
                                                'telemetry, and heartbeat.',
-                                   'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                   'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                    'layout': 'code'},
                                   {'title': 'Ten milliseconds is the budget, not the work',
                                    'bullets': ['The 100 Hz schedule gives a 10,000 µs period.',
@@ -1856,7 +1837,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                    'code_size': 17,
                                    'takeaway': 'Timing excerpt from task_motion_control(); the comment '
                                                'replaces the PWM work.',
-                                   'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                   'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                    'layout': 'code'},
                                   {'title': 'Read timing diagnostics carefully',
                                    'bullets': ['ExecTime_us reports the latest measured motion-task '
@@ -1940,7 +1921,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                    'code_size': 17,
                                    'takeaway': 'Illustrative short sample; the full sketch also prints '
                                                'timing fields.',
-                                   'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                   'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                    'layout': 'code'},
                                   {'title': 'Use formatting that matches the data',
                                    'bullets': ['Label each numeric series.',
@@ -1980,8 +1961,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                    'code_size': 17,
                                    'takeaway': 'A toggle each second produces a two-second complete on/off '
                                                'cycle.',
-                                   'notes': 'Exact executable excerpt from the full course firmware; '
-                                            'surrounding declarations and setup remain in the handout.',
+                                   'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                    'layout': 'code'},
                                   {'title': 'Schedule telemetry independently',
                                    'bullets': [],
@@ -1993,7 +1973,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                    'code_size': 17,
                                    'takeaway': 'Exact scheduling logic with comments omitted; the motion and '
                                                'heartbeat checks are separate.',
-                                   'notes': 'Teaching excerpt; use the complete course firmware for upload.',
+                                   'notes': 'Teaching excerpt; implement the focused logic in your own program; compare with the separate reference.',
                                    'layout': 'code'},
                                   {'title': 'Check UART wiring when using an external link',
                                    'bullets': ['Power off: verify transmitter-to-receiver wiring and common '
@@ -2022,7 +2002,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                   {'title': 'Wire and run the scheduler',
                                    'bullets': ['GPIO 18: PWM LED; GPIO 4: heartbeat LED.',
                                                'Check resistors, polarity, ground, and shorts before power.',
-                                               'Upload the sketch; open Serial Plotter at 115200 baud.'],
+                                               'Upload your scheduler; open Serial Plotter at 115200 baud.'],
                                    'takeaway': '',
                                    'notes': 'Source: course handout. Discuss the observation before moving '
                                             'to the next step.',
@@ -2353,12 +2333,11 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                               'Source: course handout. Discuss the observation before moving '
                                               'to the next step.',
                                      'layout': 'story'},
-                                    {'title': 'Keep the complete robot firmware',
+                                    {'title': 'Extend your robot firmware',
                                      'bullets': ['100 Hz: motor updates, encoder speed, filtering, timing.',
                                                  '10 Hz: battery sensing, low-battery status, and telemetry.',
                                                  'Once per second: toggle the GPIO 4 heartbeat.'],
-                                     'takeaway': 'The notes and downloadable .ino contain the full '
-                                                 'integrated sketch.',
+                                     'takeaway': 'The notes teach focused logic; the full reference stays in firmware/encoder_demo/.',
                                      'notes': 'Source: course handout. Discuss the observation before moving '
                                               'to the next step.',
                                      'layout': 'sequence',
@@ -2426,8 +2405,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'Each encoder stores A, B, and its count; both share one '
                                                  'critical-section lock.',
-                                     'notes': 'Exact executable excerpt from the full course firmware; '
-                                              'surrounding declarations and setup remain in the handout.',
+                                     'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                      'layout': 'code'},
                                     {'title': 'Handle one rising edge',
                                      'bullets': [],
@@ -2442,8 +2420,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'The handler updates the count; it does not print or '
                                                  'calculate RPM.',
-                                     'notes': 'Exact executable excerpt from the full course firmware; '
-                                              'surrounding declarations and setup remain in the handout.',
+                                     'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                      'layout': 'code'},
                                     {'title': 'Count now. Calculate later.',
                                      'bullets': ['Inside the ISR: read B and update the count.',
@@ -2500,8 +2477,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'Copy shared state quickly; release the lock before doing '
                                                  'calculations.',
-                                     'notes': 'Exact executable excerpt from the full course firmware; '
-                                              'surrounding declarations and setup remain in the handout.',
+                                     'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                      'layout': 'code'},
                                     {'title': 'One shared lock joins both execution paths',
                                      'layout': 'figure',
@@ -2523,7 +2499,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                'snapshot. Volatile alone or a separate reader lock does not '
                                                'establish mutual exclusion. In the sketch, division and '
                                                'filtering begin after snapshot has released the lock.',
-                                     'notes': 'Paper exercise: keep the working firmware unchanged. Ask students '
+                                     'notes': 'Paper exercise: keep the working firmware unchanged. Work together '
                                               'to identify the two critical sections, then locate the RPM '
                                               'calculation outside them.'},
                                     {'title': 'Attach interrupts to the two A channels',
@@ -2535,8 +2511,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'Each handler receives the corresponding Encoder object '
                                                  'through its argument.',
-                                     'notes': 'Exact executable excerpt from the full course firmware; '
-                                              'surrounding declarations and setup remain in the handout.',
+                                     'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                      'layout': 'code'},
                                     {'title': 'No RPM field yet? That is intentional.',
                                      'bullets': ['Both CPR constants start at zero.',
@@ -2617,8 +2592,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'The helper handles both signs across unsigned wrap; fewer '
                                                  'than 2³¹ counts may occur per sample.',
-                                     'notes': 'Exact executable excerpt from the full course firmware; '
-                                              'surrounding declarations and setup remain in the handout.',
+                                     'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                      'layout': 'code'},
                                     {'title': 'A late sample needs a different denominator',
                                      'bullets': ['Ten milliseconds is the target, not a guarantee.',
@@ -2694,8 +2668,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'Exact calculation from sampleEncoders(); the full function '
                                                  'guards against zero time and unset CPR.',
-                                     'notes': 'Teaching excerpt; use the complete course firmware for '
-                                              'upload.',
+                                     'notes': 'Teaching excerpt; implement the program and compare with the separate reference.',
                                      'layout': 'code'},
                                     {'title': 'Smooth the estimate without hiding its delay',
                                      'bullets': ['The speed EMA uses $\\alpha$ = 0.20.',
@@ -2745,8 +2718,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'The integrated firmware sets PWM to zero before changing '
                                                  'direction outputs.',
-                                     'notes': 'Exact executable excerpt from the full course firmware; '
-                                              'surrounding declarations and setup remain in the handout.',
+                                     'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                      'layout': 'code'},
                                     {'title': 'Coordinate the two motor channels',
                                      'bullets': [],
@@ -2762,8 +2734,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'Standby stays LOW while the outputs change and remains LOW '
                                                  'for a full stop.',
-                                     'notes': 'Exact executable excerpt from the full course firmware; '
-                                              'surrounding declarations and setup remain in the handout.',
+                                     'notes': 'Exact executable excerpt from the full course firmware; surrounding declarations and setup remain in the separate reference source.',
                                      'layout': 'code'},
                                     {'title': 'The battery can veto a motor command',
                                      'bullets': ['Read the divider on GPIO 32 using calibrated millivolts.',
@@ -2818,8 +2789,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                      'code_size': 17,
                                      'takeaway': 'Loop excerpt; sampleEncoders() advances the timestamp to '
                                                  'the actual sample time.',
-                                     'notes': 'Teaching excerpt; use the complete course firmware for '
-                                              'upload.',
+                                     'notes': 'Teaching excerpt; implement the program and compare with the separate reference.',
                                      'layout': 'code'},
                                     {'title': 'Keep the slow jobs visible',
                                      'bullets': ['Every 100 ms: update the battery and print telemetry.',
@@ -2920,16 +2890,8 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                  'The difference is that wheel motion is now measured.',
                                                  'That is the starting point for a later speed-feedback '
                                                  'controller.'],
-                                     'takeaway': 'Use firmware/encoder_demo/encoder_demo.ino and the matching KiCad '
-                                                 'circuit as the integrated reference.',
-                                     'notes': 'Motor commands are still open-loop in this sketch.\n'
-                                              'You can now measure the motion produced by each command.\n'
-                                              'That measurement supports a later closed-loop speed '
-                                              'controller.\n'
-                                              'Use firmware/encoder_demo/encoder_demo.ino and the matching KiCad '
-                                              'circuit as the integrated reference.\n'
-                                              'Source: course handout. Discuss the observation before moving '
-                                              'to the next step.',
+                                     'takeaway': 'Compare with firmware/encoder_demo/encoder_demo.ino and use the matching KiCad circuit as the integrated reference.',
+                                     'notes': 'Motor commands are still open-loop in this sketch.\nYou can now measure the motion produced by each command.\nThat measurement supports a later closed-loop speed controller.\nCompare with firmware/encoder_demo/encoder_demo.ino and use the matching KiCad circuit as the integrated reference.\nSource: course handout. Discuss the observation before moving to the next step.',
                                      'layout': 'checklist'}],
                          'closing': (None, 'What did your wheel actually do?'),
                          'cover_image': None},
@@ -3370,7 +3332,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                      'combined pin map before robot integration.',
                                          'notes': 'Source: communication course handout. Full bench sketches '
                                                   'are in firmware/.'},
-                                        {'title': 'UART Loopback Firmware',
+                                        {'title': 'UART loopback logic',
                                          'layout': 'code',
                                          'bullets': [],
                                          'takeaway': 'Excerpt from uart_loopback.ino; the complete sketch '
@@ -3389,8 +3351,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                          'layout': 'lab',
                                          'bullets': ['Power off; jumper GPIO17 TX to GPIO16 RX on the same '
                                                      'board.',
-                                                     'Upload uart_loopback.ino; open the USB monitor at '
-                                                     '115200 baud.',
+                                                     'Run your UART loopback; open the USB monitor at 115200 baud.',
                                                      'Expect seq:0, seq:1, and following lines about once '
                                                      'per second.'],
                                          'takeaway': '',
@@ -3398,7 +3359,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                   'are in firmware/.',
                                          'done': 'Increasing sequence numbers return through the local '
                                                  'UART.'},
-                                        {'title': 'I2C Scanner Firmware and Timeout',
+                                        {'title': 'I2C probing and timeout logic',
                                          'layout': 'code',
                                          'bullets': [],
                                          'takeaway': 'Excerpt from i2c_scan.ino. A 10 ms bus timeout is not '
@@ -3419,15 +3380,14 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                          'layout': 'lab',
                                          'bullets': ['Connect the target to SDA21, SCL22, compatible power, '
                                                      'and ground.',
-                                                     'Check pull-ups to 3.3 V; upload i2c_scan.ino at 100 '
-                                                     'kHz.',
+                                                     'Check pull-ups to 3.3 V; run your I2C scanner at 100 kHz.',
                                                      'Compare the reported address with the target’s '
                                                      'datasheet or address setting.'],
                                          'takeaway': '',
                                          'notes': 'Source: communication course handout. Full bench sketches '
                                                   'are in firmware/.',
                                          'done': 'A repeatable ACK at the expected seven-bit address.'},
-                                        {'title': 'SPI Transaction Firmware',
+                                        {'title': 'SPI transaction logic',
                                          'layout': 'code',
                                          'bullets': [],
                                          'takeaway': 'Excerpt from spi_loopback.ino; CS_PIN is GPIO27 in '
@@ -3444,8 +3404,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                         {'title': 'SPI Loopback Test',
                                          'layout': 'lab',
                                          'bullets': ['With no target attached, jumper MOSI23 to MISO19.',
-                                                     'Upload spi_loopback.ino; SCK is GPIO18 and CS is '
-                                                     'GPIO27.',
+                                                     'Run your SPI loopback; SCK is GPIO18 and CS is GPIO27.',
                                                      'Expect matching 0x55 and 0xAA bytes with PASS every '
                                                      'half second.'],
                                          'takeaway': '',
@@ -3466,7 +3425,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                                      'Device protocol',
                                                      'Also requires correct commands, timing, and CS '
                                                      'behavior.')]},
-                                        {'title': 'I2S Sample Generation Firmware',
+                                        {'title': 'I2S sample-generation logic',
                                          'layout': 'code',
                                          'bullets': [],
                                          'takeaway': 'Excerpt from i2s_tone.ino. The complete sketch checks '
@@ -3483,8 +3442,7 @@ COURSES = {'control_system': CONTROL_SYSTEM_SPEC,
                                          'code_size': 18},
                                         {'title': 'I2S Signal and Sample Test',
                                          'layout': 'lab',
-                                         'bullets': ['Upload i2s_tone.ino and probe BCLK26, WS25, DOUT27, '
-                                                     'and ground.',
+                                         'bullets': ['Run your I2S pattern generator; probe BCLK26, WS25, DOUT27, and ground.',
                                                      'Decode standard I2S with 16-bit stereo slots; check '
                                                      'the one-bit offset.',
                                                      'Expect +1000 for eight frames, then −1000 for eight, '

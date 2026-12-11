@@ -1,0 +1,17 @@
+digraph lesson {
+graph [bgcolor="white", pad="0.3", nodesep="0.5", ranksep="0.65", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF2FA", color="#273B62", fontname="DejaVu Sans", fontsize=15, margin="0.22,0.15"];
+edge [color="#405270", fontname="DejaVu Sans", fontsize=12, arrowsize=0.8];
+rankdir=TB;
+start [shape=circle, label="", width=0.15, fillcolor="#273B62"];
+idle [label="IDLE\nOutput: zero"];
+manual [label="TELEOP\nOutput: mapped velocity", fillcolor="#D8F0E7"];
+stop [label="ESTOP\nOutput: zero\nFault / stop latched", fillcolor="#FCE1DE", color="#A33D3D"];
+start -> idle [label="startup"];
+idle -> manual [label="new X press\n[valid, fresh, neutral;\nA released]"];
+manual -> stop [label="new X press\nOR input fault", color="#A33D3D"];
+idle -> stop [label="invalid input / timeout*", color="#A33D3D"];
+stop -> idle [label="new A press\n[valid, fresh, neutral;\nX released]"];
+legend [shape=note, fillcolor="#FFF7DD", label="[ ] = guard condition\nFaults take priority over reset / enable.\n* Timeout begins after first valid sample."];
+
+}

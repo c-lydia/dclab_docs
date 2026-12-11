@@ -1,4 +1,4 @@
-By: >_ terminal_gremlin (c-lydia^_^)
+By: `>_terminal_gremlin` (`c-lydia^_^`)
 	Chheng Lydia
 
 ## Odometry and Coordinate Frame Kinematics
@@ -16,7 +16,7 @@ $$V_{b} = \begin{bmatrix}v_{x}^{b} \\ v_{y}^{b} \\ \omega_{z}^{b}\end{bmatrix}$$
 
 where $v_{x}^{b}$ represents forward velocity, $v_{y}^{b}$ represents lateral velocity, and $\omega_{z}^{b}$ represents angular yaw velocity about the vertical chassis axis
 
-![Body and odom coordinate frames. The body axes rotate with the robot. The odom origin stays fixed; rotate velocity vectors, and add translation only when transforming points.](figures/coordinate_frames.svg)
+![Body and odom coordinate frames. The body axes rotate with the robot. The odom origin stays fixed; rotate velocity vectors, and add translation only when transforming points.](../figures/coordinate_frames.svg)
 
 ### Rotation and Transformation
 
@@ -106,7 +106,7 @@ and the new heading is $\psi_1=0.02\ \mathrm{rad}$. Forward Euler would use the 
 
 The midpoint result is still an approximation. For constant forward velocity and yaw rate, the exact circular path has radius $R=v_x^b/\omega_z^b=0.5\ \mathrm{m}$. Reducing the integration period improves the numerical approximation, but it does not correct wheel slip, an incorrect wheel radius, or IMU heading error. The latest measured velocity is treated as constant over each short integration step; rapidly changing motion and delayed samples violate that assumption.
 
-![Euler and midpoint integration compared with an exact arc. Synthetic constant-twist example with an exaggerated 0.20 s integration step to expose numerical error. The node uses a 0.02 s nominal step. Neither method corrects wheel slip.](figures/midpoint_path.svg)
+![Euler and midpoint integration compared with an exact arc. Synthetic constant-twist example with an exaggerated 0.20 s integration step to expose numerical error. The node uses a 0.02 s nominal step. Neither method corrects wheel slip.](../figures/midpoint_path.svg)
 
 ## Forward Kinematics and IMU Integration
 
@@ -166,7 +166,7 @@ Use `/imu/data_raw` from `hfi_a9`, with type `sensor_msgs/msg/Imu`. The quaterni
 
 For example, if the first measurement is $90^\circ$, the local yaw is $0^\circ$. When the measured heading becomes $100^\circ$, the local yaw is $10^\circ$. The quaternion already represents orientation; it is not a yaw-rate value to integrate again.
 
-![Wrapped and continuous yaw across two full turns. The raw angle jumps at the branch cut. Accumulated shortest differences preserve a continuous heading; +179° to −179° is a +2° change.](figures/yaw_unwrap.svg)
+![Wrapped and continuous yaw across two full turns. The raw angle jumps at the branch cut. Accumulated shortest differences preserve a continuous heading; +179° to −179° is a +2° change.](../figures/yaw_unwrap.svg)
 
 ### Midpoint Heading from Consecutive Quaternion Measurements
 
@@ -238,7 +238,7 @@ $$T_{map, laser} = T_{map, odom} \cdot T_{odom, base-link} \cdot T_{base-link, l
 
 Global localization updates at an algorithm-dependent rate. Static transforms use transient-local delivery so late subscribers can receive the fixed mounting information.
 
-![TF tree and publisher ownership. Each child frame has one parent. The odometry node owns only odom → base_link; external localization and sensor-mount publishers own the other transforms.](figures/tf_tree.svg)
+![TF tree and publisher ownership. Each child frame has one parent. The odometry node owns only odom → base_link; external localization and sensor-mount publishers own the other transforms.](../figures/tf_tree.svg)
 
 ### Dynamic and Static Transform Broadcasters
 
@@ -274,18 +274,20 @@ The node checks that all four wheel measurements and the IMU orientation were re
 
 This is a receipt-time timeout, not a measurement-time estimator. A delayed packet can arrive with an old measurement and still look newly received. Keep the sensor path responsive; the 0.20 s value is a teaching setting, not a measured latency guarantee. A downstream controller also needs its own stale-odometry check.
 
-![Feedback timeout and recovery timeline. Illustrative 50 Hz sequence. The last IMU receipt ages past the 0.20 s timeout, publication pauses, and the first recovered update uses dt = 0. Unobserved motion remains unknown.](figures/feedback_timeline.svg)
+![Feedback timeout and recovery timeline. Illustrative 50 Hz sequence. The last IMU receipt ages past the 0.20 s timeout, publication pauses, and the first recovered update uses dt = 0. Unobserved motion remains unknown.](../figures/feedback_timeline.svg)
 
 ## Implementation
 
-![Odometry sensor and output data flow. Wheel feedback supplies translation, the IMU supplies continuous heading, and the timer publishes matching odometry and TF after the freshness checks.](figures/sensor_flow.svg)
+Package setup and run commands are in the [source README](../source/README.md).
+
+![Odometry sensor and output data flow. Wheel feedback supplies translation, the IMU supplies continuous heading, and the timer publishes matching odometry and TF after the freshness checks.](../figures/sensor_flow.svg)
 
 ### Target Robot and Source
 
-- **Target:** the four-wheel omni robot from the preceding kinematics lesson, using the `omni_robot` package. Its complete odometry source did not already exist; the file below implements the model developed in this lesson.
+- **Target:** the four-wheel omni robot from the preceding kinematics lesson, using the `omni_robot` package. Its complete odometry source did not already exist; the separate reference file implements the model developed in this lesson.
 - **Reusable interface:** the lab's `custom_messages/msg/EncoderFeedback`. The checked legacy definition is in `robot_2027/src/custom_messages`; the target geometry comes from the omni-robot lesson.
 - **Selected pattern:** the feedback timeout, recovery baseline, and paired odometry/TF output are informed by `projects/dclab/swerve_robot_sim/swerve_robot/src/swerve_robot/swerve_robot/odometry.py`. That source uses two tracking wheels and orientation-derived yaw; its wheel geometry and calibration are not copied here.
-- **Teaching source:** [odometry_node.py](source/odometry_node.py) is the complete file. It contains the sensor callbacks, forward calculation, midpoint integration, and ROS publication in one node.
+- **Teaching source:** [odometry_node.py](../source/odometry_node.py) is the complete file. It contains the sensor callbacks, forward calculation, midpoint integration, and ROS publication in one node.
 
 ### ROS 2 Interfaces
 
@@ -350,294 +352,29 @@ The checked `can_drive_c` source handles an 8-byte encoder frame as follows:
 5. **Output orientation and yaw rate:** convert continuous yaw back into a unit quaternion for both `/odom` and TF. Quaternions encode orientation, not accumulated turns; a viewer converting them back to Euler yaw may still show values wrapped to $[-\pi,\pi]$. The output yaw rate is estimated from consecutive continuous headings; `Imu.angular_velocity` is not used in this lesson.
 6. **Covariance:** the 36-entry arrays are row-major $6\times6$ matrices. Diagonal indices 0, 7, 14, 21, 28, and 35 correspond to x, y, z, roll, pitch, and yaw. The code uses illustrative planar variances and large values for unestimated axes; these are not calibrated or propagated uncertainty estimates.
 
-### Preparation
+### Odometry Update Logic
 
-1. **Source the workspace** used in the kinematics and teleoperation lessons. Confirm that the shared message package resolves:
+The [reference implementation](../source/odometry_node.py) connects the sensor callbacks to the integration model. Wheel order, signs, units, and calibration determine whether the body velocity represents the real motion; a plausible-looking trajectory alone cannot establish that.
 
-   ```bash
-   ros2 pkg prefix custom_messages
-   ros2 interface show custom_messages/msg/EncoderFeedback
-   ```
-
-2. **Prepare `omni_robot`.** If it already exists, keep it and add the missing dependencies. For a new workspace, first add the lab's real `custom_messages` package or source a compatible underlay, then create the Python package:
-
-   ```bash
-   mkdir -p ~/omni_robot_ws/src
-   cd ~/omni_robot_ws/src
-   ros2 pkg create --build-type ament_python omni_robot \
-     --dependencies rclpy geometry_msgs nav_msgs sensor_msgs tf2_ros custom_messages
-   ```
-
-   An existing `package.xml` needs these dependencies, each declared once:
-
-   ```xml
-   <depend>rclpy</depend>
-   <depend>geometry_msgs</depend>
-   <depend>nav_msgs</depend>
-   <depend>sensor_msgs</depend>
-   <depend>tf2_ros</depend>
-   <depend>custom_messages</depend>
-   ```
-
-3. **Copy the node** from this lesson's `source/odometry_node.py` into `~/omni_robot_ws/src/omni_robot/omni_robot/`. Keep the existing `__init__.py` and other nodes.
-4. **Register the executable** by adding this line to the existing `console_scripts` list in `setup.py`:
-
-   ```python
-   'odometry_node = omni_robot.odometry_node:main',
-   ```
-
-   The Python module belongs in the inner `omni_robot/` directory. The entry exposes `ros2 run omni_robot odometry_node`.
-
-### Complete Odometry Node
-
-The settings at the beginning are deliberately visible. Replace the example feedback IDs, scales, and wheel radius with the values for the omni robot. The code uses explicit assignments and ordinary control-flow blocks so each calculation can be followed directly.
+The core integration uses the midpoint of consecutive continuous IMU headings:
 
 ```python
-#!/usr/bin/env python3
-"""
-Odometry for the course's four-wheel omni robot.
-
-New teaching implementation using the lesson's forward-kinematics matrix.
-DCLab supplies the legacy can_drive_c EncoderFeedback interface. Feedback timeout and
-odom/TF publication patterns are informed by the lab's swerve_robot_sim code.
-"""
-
-import math
-import time
-from threading import Lock
-
-import rclpy
-from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
-from custom_messages.msg import EncoderFeedback
-from geometry_msgs.msg import TransformStamped
-from sensor_msgs.msg import Imu
-from nav_msgs.msg import Odometry
-from tf2_ros import TransformBroadcaster
-
-# Example settings: verify the order, units and signs on the omni robot.
-WHEEL_RADIUS = 0.0635
-WHEEL_IDS = [101, 102, 103, 104]
-WHEEL_SCALES = [1.0, 1.0, 1.0, 1.0]
-FEEDBACK_TIMEOUT = 0.20
-UPDATE_PERIOD = 0.02
-ODOM_FRAME = 'odom'
-BASE_FRAME = 'base_link'
-PUBLISH_TF = True
-
-class OdometryNode(Node):
-    def __init__(self):
-        super().__init__('odometry_node')
-        self.state_lock = Lock()
-        self.wheel_speeds = [0.0, 0.0, 0.0, 0.0]
-        self.wheel_times = [None, None, None, None]
-        self.imu_yaw = 0.0
-        self.yaw_offset = None
-        self.previous_imu_yaw = None
-        self.imu_time = None
-        self.x = 0.0
-        self.y = 0.0
-        self.yaw = 0.0
-        self.previous_time = self.get_clock().now()
-        self.feedback_was_fresh = False
-
-        self.odom_publisher = self.create_publisher(Odometry, '/odom', 10)
-        self.tf_broadcaster = TransformBroadcaster(self)
-        self.encoder_subscription = self.create_subscription(EncoderFeedback, '/encoder_feedback', self.encoder_callback, qos_profile_sensor_data)
-        self.imu_subscription = self.create_subscription(Imu, '/imu/data_raw', self.imu_callback, qos_profile_sensor_data)
-        self.timer = self.create_timer(UPDATE_PERIOD, self.update_odometry)
-
-    def encoder_callback(self, message):
-        for index in range(4):
-            if message.can_id != WHEEL_IDS[index]:
-                continue
-
-            speed = message.speed * WHEEL_SCALES[index]
-            
-            with self.state_lock:
-                if not math.isfinite(speed):
-                    self.wheel_times[index] = None
-                    return
-                self.wheel_speeds[index] = speed
-                self.wheel_times[index] = time.monotonic()
-            return
-
-    def imu_callback(self, message):
-        # HFI-A9 publishes orientation in sensor_msgs/Imu on /imu/data_raw.
-        with self.state_lock:
-            if message.header.frame_id != BASE_FRAME:
-                self.imu_time = None
-                return
-                
-            if message.orientation_covariance[0] == -1.0:
-                self.imu_time = None
-                return
-                
-            quaternion = message.orientation
-            components = [quaternion.x, quaternion.y, quaternion.z, quaternion.w]
-            
-            for component in components:
-                if not math.isfinite(component):
-                    self.imu_time = None
-                    return
-
-            quaternion_norm = math.sqrt(
-                quaternion.x * quaternion.x + quaternion.y * quaternion.y
-                + quaternion.z * quaternion.z + quaternion.w * quaternion.w
-            )
-            
-            if quaternion_norm < 0.000001:
-                self.imu_time = None
-                return
-
-            quaternion_x = quaternion.x / quaternion_norm
-            quaternion_y = quaternion.y / quaternion_norm
-            quaternion_z = quaternion.z / quaternion_norm
-            quaternion_w = quaternion.w / quaternion_norm
-            
-            sine_term = 2.0 * (quaternion_w * quaternion_z + quaternion_x * quaternion_y)
-            cosine_term = 1.0 - 2.0 * (quaternion_y * quaternion_y + quaternion_z * quaternion_z)
-            measured_yaw = math.atan2(sine_term, cosine_term)
-
-            if self.yaw_offset is None:
-                self.yaw_offset = measured_yaw
-                self.imu_yaw = 0.0
-            else:
-                yaw_difference = measured_yaw - self.previous_imu_yaw
-                yaw_change = math.atan2(math.sin(yaw_difference), math.cos(yaw_difference))
-                self.imu_yaw = self.imu_yaw + yaw_change
-                
-            self.previous_imu_yaw = measured_yaw
-            self.imu_time = time.monotonic()
-
-    def feedback_is_fresh(self, now):
-        for sample_time in self.wheel_times:
-            if sample_time is None:
-                return False
-                
-            if now - sample_time > FEEDBACK_TIMEOUT:
-                return False
-
-        if self.imu_time is None:
-            return False
-            
-        if now - self.imu_time > FEEDBACK_TIMEOUT:
-            return False
-        return True
-
-    def calculate_body_velocity(self):
-        first_speed = self.wheel_speeds[0]
-        second_speed = self.wheel_speeds[1]
-        third_speed = self.wheel_speeds[2]
-        fourth_speed = self.wheel_speeds[3]
-        translation_factor = WHEEL_RADIUS / (2.0 * math.sqrt(2.0))
-
-        forward_velocity = translation_factor * (first_speed + second_speed + third_speed + fourth_speed)
-        lateral_velocity = translation_factor * (-first_speed + second_speed - third_speed + fourth_speed)
-        return forward_velocity, lateral_velocity
-
-    def integrate_pose(self, forward_velocity, lateral_velocity, current_yaw, dt):
-        # Both headings are continuous (unwrapped) relative to startup.
-        yaw_change = current_yaw - self.yaw
-        midpoint_heading = self.yaw + 0.5 * yaw_change
-        odom_velocity_x = (forward_velocity * math.cos(midpoint_heading) - lateral_velocity * math.sin(midpoint_heading))
-        odom_velocity_y = (forward_velocity * math.sin(midpoint_heading) + lateral_velocity * math.cos(midpoint_heading))
-
-        self.x = self.x + odom_velocity_x * dt
-        self.y = self.y + odom_velocity_y * dt
-        self.yaw = current_yaw
-        yaw_rate = 0.0
-        
-        if dt > 0.0:
-            yaw_rate = yaw_change / dt
-        return yaw_rate
-
-    def update_odometry(self):
-        current_time = self.get_clock().now()
-        elapsed_time = current_time - self.previous_time
-        dt = elapsed_time.nanoseconds / 1000000000.0
-        self.previous_time = current_time
-
-        with self.state_lock:
-            if not self.feedback_is_fresh(time.monotonic()):
-                self.feedback_was_fresh = False
-                return
-                
-            if dt <= 0.0 or dt > FEEDBACK_TIMEOUT:
-                self.feedback_was_fresh = False
-                return
-                
-            if not self.feedback_was_fresh:
-                dt = 0.0
-                self.yaw = self.imu_yaw
-
-            body_velocity = self.calculate_body_velocity()
-            forward_velocity = body_velocity[0]
-            lateral_velocity = body_velocity[1]
-            yaw_rate = self.integrate_pose(forward_velocity, lateral_velocity, self.imu_yaw, dt)
-            self.feedback_was_fresh = True
-
-        self.publish_odometry(
-            current_time.to_msg(), forward_velocity, lateral_velocity, yaw_rate)
-
-    def publish_odometry(self, stamp, forward_velocity, lateral_velocity, yaw_rate):
-        message = Odometry()
-        message.header.stamp = stamp
-        message.header.frame_id = ODOM_FRAME
-        message.child_frame_id = BASE_FRAME
-        message.pose.pose.position.x = self.x
-        message.pose.pose.position.y = self.y
-        message.pose.pose.orientation.z = math.sin(self.yaw / 2.0)
-        message.pose.pose.orientation.w = math.cos(self.yaw / 2.0)
-        message.twist.twist.linear.x = forward_velocity
-        message.twist.twist.linear.y = lateral_velocity
-        message.twist.twist.angular.z = yaw_rate
-
-        # Illustrative variances only; these are not calibrated or propagated.
-        pose_variances = [0.05, 0.05, 1000000.0, 1000000.0, 1000000.0, 0.1]
-        twist_variances = [0.02, 0.02, 1000000.0, 1000000.0, 1000000.0, 0.03]
-        
-        for index in range(6):
-            diagonal_index = index * 7
-            message.pose.covariance[diagonal_index] = pose_variances[index]
-            message.twist.covariance[diagonal_index] = twist_variances[index]
-            
-        self.odom_publisher.publish(message)
-
-        if PUBLISH_TF:
-            transform = TransformStamped()
-            transform.header = message.header
-            transform.child_frame_id = BASE_FRAME
-            transform.transform.translation.x = self.x
-            transform.transform.translation.y = self.y
-            transform.transform.rotation = message.pose.pose.orientation
-            self.tf_broadcaster.sendTransform(transform)
-
-def main(args=None):
-    rclpy.init(args=args)
-    node = OdometryNode()
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        node.destroy_node()
-        if rclpy.ok():
-            rclpy.shutdown()
-
-if __name__ == '__main__':
-    main()
+delta_yaw = yaw - previous_yaw
+mid_yaw = previous_yaw + 0.5 * delta_yaw
+x += (vx * math.cos(mid_yaw) - vy * math.sin(mid_yaw)) * dt
+y += (vx * math.sin(mid_yaw) + vy * math.cos(mid_yaw)) * dt
 ```
 
-### Following the Code
+Integration uses a complete, fresh set of wheel and IMU measurements. After startup or a feedback gap, a new time and heading baseline begins the next valid interval. Integrating across the missing interval would assume motion that was never observed.
 
-1. **Initialize the state:** create four wheel-speed entries, four receipt times, the IMU heading, its initial offset, and the pose $(x,y,\psi)$. The initial pose is the estimator's local origin.
-2. **Receive a wheel:** match `can_id` to a matrix column, multiply its speed by `WHEEL_SCALES[index]`, and save the value with its receipt time. Unknown IDs are ignored; a non-finite speed invalidates that wheel's freshness.
-3. **Receive the IMU:** validate and normalize its quaternion, extract yaw, and accumulate the shortest change from the previous valid measurement. The first measurement defines zero. Store that continuous heading and the receipt time.
-4. **Check the inputs:** every wheel and the IMU must be recent. The timer does not publish a newly stamped estimate from an incomplete or stale set.
-5. **Calculate body velocity:** apply the first two rows of the forward matrix to obtain forward and lateral velocity. Heading comes from the IMU quaternion, so the node does not calculate a second wheel-based yaw estimate.
-6. **Integrate:** subtract consecutive continuous headings, calculate their midpoint, and rotate body velocity into odom x/y increments. Set pose yaw to the current continuous heading; estimate output yaw rate from the heading change over the valid interval.
-7. **Publish:** put the pose and body-frame twist into `Odometry`. Use the same timestamp and quaternion for the TF transform. Set `PUBLISH_TF = False` if another estimator owns `odom -> base_link`.
+
+### From Sensor Samples to Pose
+
+The estimator keeps four wheel speeds and receipt times, the continuous IMU heading, and the pose $(x,y,\psi)$. A wheel's `can_id` selects its matrix column, while `WHEEL_SCALES[index]` converts its reported value into signed wheel rad/s. Unknown IDs do not belong to this model; non-finite readings invalidate the affected input.
+
+The first valid IMU orientation defines the heading origin. Later samples contribute the shortest angular change, so crossing ±180° does not create a nearly full-turn jump. Body translation comes from the first two rows of the forward matrix; heading already comes from the IMU, so a second wheel-based yaw estimate is unnecessary here.
+
+A valid interval produces two descriptions of the same estimate: pose and body twist in `Odometry`, and the matching `odom -> base_link` transform. They share a timestamp and quaternion. When another estimator owns that transform, `PUBLISH_TF = False` avoids competing frame publishers.
 
 ### Settings
 
@@ -654,91 +391,6 @@ if __name__ == '__main__':
 - Use four distinct feedback CAN IDs in the correct matrix order. This legacy message identifies one encoder per ID.
 - A scale of `1.0` assumes the speed is already signed wheel rad/s. Convert RPM, encoder turns/s, or motor-shaft speed as explained above.
 - These are source constants rather than a runtime parameter system. Edit them, rebuild the package, and restart the node after configuration changes.
-
-### HFI-A9 Package and Serial Input
-
-Use the lab's `hfi_a9` package from `projects/dclab/swerve_robot_sim/swerve_robot/src/hfi_a9`. Its [driver source](https://github.com/c-lydia/swerve_robot/blob/f5d05c8da94f78b5b7ca3426be9ccd9d59c65783/src/hfi_a9/hfi_a9/hfi_a9_node.py) supplies the IMU input used throughout this lesson.
-
-1. **Make the package available.** Source the workspace that already contains `hfi_a9`, or copy that package into `~/omni_robot_ws/src/`. The rest of the swerve robot packages are not needed for this input.
-2. **Check dependencies.** The driver imports `sensor_msgs` and PySerial (`import serial`). The checked package metadata omits these runtime dependencies. Add them to `hfi_a9/package.xml` if they are missing:
-
-   ```xml
-   <exec_depend>sensor_msgs</exec_depend>
-   <exec_depend>python3-serial</exec_depend>
-   ```
-
-   When building the copied package:
-
-   ```bash
-   cd ~/omni_robot_ws
-   rosdep install --from-paths src/hfi_a9 --ignore-src -r -y
-   colcon build --symlink-install --packages-select hfi_a9
-   source install/setup.bash
-   ros2 pkg executables hfi_a9
-   ```
-
-3. **Check the serial device.** `setup_serial_port()` opens `/dev/imu` at 921600 baud. Confirm that the lab's device alias points to the connected IMU and that your account has read/write access. This checked source hardcodes the port and baud rate; it does not expose them as ROS parameters.
-4. **Inspect the input after starting `hfi_a9_node`.** In another sourced terminal:
-
-   ```bash
-   ros2 topic type /imu/data_raw
-   ros2 topic echo /imu/data_raw --once
-   ros2 topic hz /imu/data_raw
-   ```
-
-   Expect `sensor_msgs/msg/Imu`, `header.frame_id: base_link`, and a nonzero orientation quaternion. Despite the topic's `data_raw` name, this driver fills `orientation`. Its 0.01 s polling timer is not proof of a 100 Hz sensor measurement rate; measure the actual stream.
-5. **Check yaw direction and startup.** With the sensor initialized and chassis stationary, start odometry to capture the initial heading. A counterclockwise chassis turn should increase corrected yaw. The HFI-A9 source already adjusts its angle signs before building the quaternion, so the odometry callback must not add another sign inversion. Only yaw is retained for this planar robot; output roll and pitch are zero.
-
-### Build and Run
-
-1. **Build and source the package:**
-
-   ```bash
-   cd ~/omni_robot_ws
-   colcon build --symlink-install --packages-up-to omni_robot
-   source install/setup.bash
-   ros2 pkg executables omni_robot
-   ```
-
-2. **Start the legacy CAN driver** after bringing up the existing `can0` interface with the robot's configured bitrate:
-
-   ```bash
-   ros2 run can_drive_c can_drive_c_node
-   ```
-
-   Start the HFI-A9 driver in a separate sourced terminal:
-
-   ```bash
-   ros2 run hfi_a9 hfi_a9_node
-   ```
-
-   The checked driver opens `/dev/imu` at 921600 baud. Use the configured device path from the lab setup. Verify wheel feedback and `/imu/data_raw` before starting odometry.
-3. **Start odometry** with `/encoder_feedback` from the old CAN driver and `/imu/data_raw` from HFI-A9:
-
-   ```bash
-   ros2 run omni_robot odometry_node
-   ```
-
-   The first valid quaternion sets the yaw offset. Keep the robot stationary while the sensor initializes. The subscription reads `message.orientation` from the `Imu` message; it does not subscribe to the CAN driver's `/imu/quaternion` topic.
-
-4. **Check the frame convention.** The HFI-A9 output is already labeled `base_link`, which this node expects. Confirm that its orientation describes the chassis axes. A physical `imu_link` may still appear in the robot URDF, but publishing a static transform does not automatically transform data that a driver has labeled `base_link`.
-
-### Basic Run Checks
-
-Run these in separate terminals:
-
-```bash
-ros2 topic echo /odom --once
-ros2 topic hz /odom
-ros2 run tf2_ros tf2_echo odom base_link
-ros2 run tf2_tools view_frames
-```
-
-- **Frames:** `/odom` should use parent `odom` and child `base_link`; its pose should agree with TF for the same timestamp.
-- **Rate:** output is nominally 50 Hz while all required measurements are fresh. Actual executor scheduling may vary.
-- **RViz:** use `odom` as the Fixed Frame and add TF and Odometry displays. `map` is introduced by global localization, so it need not exist yet.
-- **Restart:** the node initializes its pose to zero. Coordinate an estimator restart with consumers that retain old odometry; a reset begins a new local estimate.
-- **Software checks:** after sourcing ROS, run `bash courses/odometry/tests/run_ros_smoke.sh` from the documentation repository root. It builds a temporary message fixture and node under `/tmp`, uses localhost domain 174 and remapped test topics, and starts no motor driver.
 
 ## Debugging
 
@@ -848,7 +500,7 @@ ros2 run tf2_tools view_frames
 
 ### **DCLab Repositories and Course Sources**
 
-1. **Lydia Chheng (DCLab; `>_ terminal_gremlin`, `c-lydia`)**. _[Omni-robot odometry node](source/odometry_node.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
+1. **Lydia Chheng (DCLab; `>_terminal_gremlin`, `c-lydia`)**. _[Omni-robot odometry node](../source/odometry_node.py)_. [DCLab course documentation repository](https://github.com/c-lydia/dclab_docs).
 
    - _Course source_: New course implementation for the four-wheel omni robot, using its lesson matrix and the shared encoder interface.
 
@@ -860,7 +512,7 @@ ros2 run tf2_tools view_frames
 
    - _`publish_encoder_feedback()`_: reads little-endian position and speed from the legacy 8-byte payload and publishes `/encoder_feedback`. The source-file commit records Lydia Chheng adding this repository copy; it does not establish original driver authorship. The host project's robot geometry is not adopted by the omni-robot lesson.
 
-4. **Lydia Chheng (DCLab; `>_ terminal_gremlin`, `c-lydia`)**. _[Swerve Robot Source Repository](https://github.com/c-lydia/swerve_robot)_. Local `swerve_robot_sim` checkout.
+4. **Lydia Chheng (DCLab; `>_terminal_gremlin`, `c-lydia`)**. _[Swerve Robot Source Repository](https://github.com/c-lydia/swerve_robot)_. Local `swerve_robot_sim` checkout.
 
    - _`src/swerve_robot/swerve_robot/odometry.py`_: reference for feedback timeout, recovery, and matching odometry/TF publication. Its tracking-wheel model is different from this lesson's four-wheel omni model.
 
