@@ -1,0 +1,24 @@
+digraph G {
+
+graph [bgcolor="#F5F8FF", pad="0.3", nodesep="0.35", ranksep="0.5",
+       fontname="DejaVu Sans", fontsize=18, fontcolor="#0C0A9E", labelloc=t];
+node [shape=box, style="rounded,filled", fillcolor="#E4EAF8", color="#CCD4E4",
+      fontname="DejaVu Sans", fontsize=12, fontcolor="#21283C", margin="0.18,0.12"];
+edge [color="#187F93", fontname="DejaVu Sans", fontsize=10, fontcolor="#57627B", arrowsize=0.75];
+
+rankdir=TB;
+label="Teleoperation command architecture";
+app [label="Android controller\nAnalog sticks + X stop toggle"];
+bridge [label="dc_controller_legacy\nUDP receiver / decoder"];
+teleop [label="omni_robot / main_node\nMapping + stop toggle + 0.50 s watchdog", fillcolor="#0C0A9E", fontcolor=white];
+kin [label="Existing inverse kinematics\nChassis twist → wheel targets"];
+can [label="Existing can_drive_c + STM32\nCAN transport + local motor control"];
+physical [label="Independent physical stop circuit\nDrive enable / power path\nRobot-specific implementation", color="#B43177"];
+app -> bridge [label="UDP port 55555 · nominal 50 Hz"];
+bridge -> teleop [label="/pad · custom_messages/msg/BetterGamePad"];
+teleop -> kin [label="/cmd_vel · geometry_msgs/msg/Twist\n20 Hz timer + zero on stopped input callbacks"];
+kin -> can [label="/publish_motor · custom_messages/msg/MotorCommand"];
+physical -> can [style=dashed, color="#B43177", label="Independent of ROS / Wi-Fi"];
+{rank=same; physical; kin;}
+
+}

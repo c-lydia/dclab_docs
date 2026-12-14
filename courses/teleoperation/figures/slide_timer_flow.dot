@@ -1,0 +1,21 @@
+digraph G {
+
+graph [bgcolor="#F5F8FF", pad="0.25", nodesep="0.4", ranksep="0.55"];
+node [shape=box, style="rounded,filled", fillcolor="#E4EAF8", color="#CCD4E4",
+      fontname="DejaVu Sans", fontsize=18, fontcolor="#21283C", margin="0.18,0.15"];
+edge [color="#187F93", fontname="DejaVu Sans", fontsize=15, fontcolor="#57627B", arrowsize=0.8];
+
+rankdir=LR;
+age [label="Missing input or\nage ≥ 0.50 s?", shape=diamond];
+stop [label="Set estop = True\nClear target\nRequire X release", color="#B43177"];
+choose [label="estop is True?", shape=diamond];
+zero [label="Publish\nzero Twist", color="#B43177"];
+command [label="Publish\nstored Twist"];
+age -> stop [label="Yes"];
+age -> choose [label="No"];
+stop -> choose;
+choose -> zero [label="Yes"];
+choose -> command [label="No"];
+{rank=same;zero;command;}
+
+}

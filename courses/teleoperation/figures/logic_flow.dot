@@ -1,0 +1,47 @@
+digraph G {
+
+graph [bgcolor="#F5F8FF", pad="0.3", nodesep="0.35", ranksep="0.5",
+       fontname="DejaVu Sans", fontsize=18, fontcolor="#0C0A9E", labelloc=t];
+node [shape=box, style="rounded,filled", fillcolor="#E4EAF8", color="#CCD4E4",
+      fontname="DejaVu Sans", fontsize=12, fontcolor="#21283C", margin="0.18,0.12"];
+edge [color="#187F93", fontname="DejaVu Sans", fontsize=10, fontcolor="#57627B", arrowsize=0.75];
+
+label="Callback logic and periodic output";
+subgraph cluster_pad {
+  label="On each /pad message"; color="#CCD4E4";
+  receive [label="Check old timestamp\nSet estop if gap ≥ 0.50 s\nRecord arrival time"];
+  x [label="New X press?\nPrevious=false, current=true", shape=diamond];
+  toggle [label="estop = not estop\nClear stored target"];
+  remember [label="Remember current X button value"];
+  stop [label="Set estop = True\nClear target; require X release", color="#B43177"];
+  map [label="Normalize → deadzones → scale\nClamp translation magnitude"];
+  latch [label="estop is True?", shape=diamond];
+  target [label="Store mapped target"];
+  zero [label="If still stopped: publish zero now"];
+  receive -> x;
+  x -> toggle [label="Yes"];
+  x -> remember [label="No"];
+  toggle -> remember;
+  remember -> latch;
+  latch -> zero [label="Yes"];
+  latch -> map [label="No"];
+  map -> stop [label="Invalid byte", color="#B43177"];
+  map -> target;
+  stop -> zero;
+}
+subgraph cluster_timer {
+  label="Every 0.05 s (steady clock)"; color="#CCD4E4";
+  tick [label="No input yet OR age ≥ 0.50 s?", shape=diamond];
+  timeout [label="Set estop = True\nClear target; require X release", color="#B43177"];
+  select [label="estop is True?", shape=diamond];
+  pubzero [label="Publish zero Twist"];
+  pubtarget [label="Publish stored target Twist"];
+  tick -> timeout [label="Yes"];
+  tick -> select [label="No"];
+  timeout -> select;
+  select -> pubzero [label="Yes"];
+  select -> pubtarget [label="No"];
+}
+zero -> tick [style=invis];
+
+}

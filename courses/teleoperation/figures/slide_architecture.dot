@@ -1,0 +1,19 @@
+digraph G {
+
+graph [bgcolor="#F5F8FF", pad="0.25", nodesep="0.4", ranksep="0.55"];
+node [shape=box, style="rounded,filled", fillcolor="#E4EAF8", color="#CCD4E4",
+      fontname="DejaVu Sans", fontsize=18, fontcolor="#21283C", margin="0.18,0.15"];
+edge [color="#187F93", fontname="DejaVu Sans", fontsize=15, fontcolor="#57627B", arrowsize=0.8];
+
+rankdir=LR;
+app [label="Android\ncontroller"];
+bridge [label="UDP\nreceiver"];
+teleop [label="main.py\nTeleop + stop", fillcolor="#0C0A9E", fontcolor=white];
+kin [label="Inverse\nkinematics"];
+drive [label="CAN + motor\ncontroller"];
+app -> bridge [label="UDP\n55555"];
+bridge -> teleop [label="/pad"];
+teleop -> kin [label="/cmd_vel"];
+kin -> drive [label="/publish_motor"];
+
+}

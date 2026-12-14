@@ -1,0 +1,19 @@
+digraph lesson {
+graph [bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.45", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF2FA", color="#273B62", fontname="DejaVu Sans", fontsize=14, margin="0.18,0.13"];
+edge [color="#405270", fontname="DejaVu Sans", fontsize=11, arrowsize=0.8];
+rankdir=TB;
+enc [label="Odometry-wheel encoders\nTranslation measurements"];
+imu [label="IMU\nHeading measurement"];
+est [label="Existing pose estimator\nPose + measured body velocity"];
+tui [label="Waypoint TUI\nEditable local route"];
+pad [label="Gamepad\nManual / auto / stop / confirm"];
+main [label="Main node\nOne selected body-velocity command", fillcolor="#D8F0E7"];
+drive [label="Existing omni kinematics\nMotor control"];
+enc -> est; imu -> est;
+est -> main [label="/odom"];
+tui -> main [label="/waypoints\nload only while idle"];
+pad -> main [label="/pad"];
+main -> drive [label="/cmd_vel"];
+
+}

@@ -59,6 +59,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+node_modules/
 
 # Local editor, office, and KiCad state
 *.swp

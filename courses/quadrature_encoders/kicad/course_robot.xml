@@ -1,0 +1,1108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/chheng-lydia/dclab_docs_git/dclab_docs/courses/quadrature_encoders/kicad/course_robot.kicad_sch</source>
+    <date>2026-11-22T22:35:52</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>GA N20 integrated course circuit</title>
+        <company>DC Lab</company>
+        <rev>1</rev>
+        <date/>
+        <source>course_robot.kicad_sch</source>
+        <comment number="1" value="ESP32-WROOM / two measured encoders / four motors"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2748f83c-1318-42da-b87d-4f3d060fda89</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bfff30ec-a73a-4ad3-816a-011a5a467733</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>10u / 10V</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dee51524-db76-49fe-ab13-8e26c0b6937f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>618fb412-f5ac-4043-af54-1a8ea5b54228</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>10u / 16V</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0d4f319-cbcb-47e7-9be9-31f7106c3dbb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>Heartbeat LED</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86f196c8-2acf-4035-9dc6-356190abe436</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>2 A reference</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Fuse" description="Fuse, small symbol"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>396259ac-db21-4fb4-a34c-70f0d0be9c98</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>4S protected battery</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Conn_02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd1160c6-8731-43be-b174-5d54eb2322ae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>LEFT encoder terminals</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Conn_04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3da0e989-e0e7-44d3-aae3-97c50f41152b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>RIGHT encoder terminals</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Conn_04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb1cb9aa-e31d-43d2-8862-bb32b0163104</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M1">
+      <value>N20 6V 300RPM</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Motor_DC" description="DC Motor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="DC Motor"/>
+      <property name="ki_fp_filters" value="PinHeader*P2.54mm* TerminalBlock*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>816414a4-1703-4286-8172-79db8b294ce1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M2">
+      <value>N20 6V 300RPM</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Motor_DC" description="DC Motor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="DC Motor"/>
+      <property name="ki_fp_filters" value="PinHeader*P2.54mm* TerminalBlock*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4936b81-967f-4fb1-8e1a-7b64e735293b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M3">
+      <value>N20 6V 300RPM</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Motor_DC" description="DC Motor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="DC Motor"/>
+      <property name="ki_fp_filters" value="PinHeader*P2.54mm* TerminalBlock*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e81a2b8-1282-4bf3-be88-93ca561ab36c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M4">
+      <value>N20 6V 300RPM</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Motor_DC" description="DC Motor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="DC Motor"/>
+      <property name="ki_fp_filters" value="PinHeader*P2.54mm* TerminalBlock*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a851b759-2d21-4dcc-83e7-dfa32e237c1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>100k 1%</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>785d1768-8681-4324-9011-04bb0629bcb7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>22k 1%</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>21ba62b3-a5b8-4c9c-b6a2-d97dc5ef8f05</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>330R</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f4dc955f-1822-47e8-8991-f51c100c1bda</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7cd7f474-9e8e-4940-ae43-4d876a02193a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>10k DNP</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d81138c-38ba-40db-b0ba-08c9f9b3449e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k DNP</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81197922-85f8-4ef6-b297-5ad54daa8851</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>10k DNP</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d552317-e17c-4837-9ac6-bc69c41c1be7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>10k DNP</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="R" description="Resistor"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>713d1244-b5cc-4e54-a67f-81bb5acb69e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-WROOM DevKit V1</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="ESP32_DevKit_V1" description="Dual core, Wi-Fi: 2.4 GHz up to 150 Mbits/s,BLE (Bluetooth Low Energy) and legacy Bluetooth, 32 bits, Up to 240 MHz"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0146dbdd-6252-4682-abf9-c0a3ed07d513</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="30"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="8"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="26"/>
+            <pin num="3"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="1"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="20"/>
+            <pin num="19"/>
+            <pin num="29"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>TB6612FNG</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="TB6612FNG" description="Driver IC for Dual DC motor, SSOP-24"/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <property name="ki_keywords" value="H-bridge motor driver"/>
+      <property name="ki_fp_filters" value="SSOP*5.3x8.2mm*P0.65mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d59453d-ad6f-44fa-b663-c043c51aa135</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="19"/>
+            <pin num="23"/>
+            <pin num="15"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="20"/>
+            <pin num="18"/>
+            <pin num="24"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="8"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>Adjustable buck: 5.0 V</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Buck_Module" description=""/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>698181f4-db18-4420-ae0e-63709650932f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>Adjustable buck: 6.0 V</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Course" part="Buck_Module" description=""/>
+      <property name="Sheetname" value="course_robot"/>
+      <property name="Sheetfile" value="course_robot.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d2575cb-dbb8-402f-9833-4f0b29ca7a55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Course" part="Buck_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Adjustable buck module</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN+" type="power_in"/>
+        <pin num="2" name="IN-" type="passive"/>
+        <pin num="3" name="OUT+" type="power_out"/>
+        <pin num="4" name="OUT-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="Conn_02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="Conn_04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="ESP32_DevKit_V1">
+      <description>Dual core, Wi-Fi: 2.4 GHz up to 150 Mbits/s,BLE (Bluetooth Low Energy) and legacy Bluetooth, 32 bits, Up to 240 MHz</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32-DEVKIT-V1</field>
+        <field name="Footprint">ESP32-DEVKIT-V1:MODULE_ESP32_DEVKIT_V1</field>
+        <field name="Datasheet"/>
+        <field name="Description">Dual core, Wi-Fi: 2.4 GHz up to 150 Mbits/s,BLE (Bluetooth Low Energy) and legacy Bluetooth, 32 bits, Up to 240 MHz</field>
+        <field name="MF">Do it</field>
+        <field name="MAXIMUM_PACKAGE_HEIGHT">6.8 mm</field>
+        <field name="Package">None</field>
+        <field name="Price">None</field>
+        <field name="Check_prices">https://www.snapeda.com/parts/ESP32-DEVKIT-V1/Do+it/view-part/?ref=eda</field>
+        <field name="STANDARD">Manufacturer Recommendations</field>
+        <field name="PARTREV">N/A</field>
+        <field name="SnapEDA_Link">https://www.snapeda.com/parts/ESP32-DEVKIT-V1/Do+it/view-part/?ref=snap</field>
+        <field name="MP">ESP32-DEVKIT-V1</field>
+        <field name="Availability">Not in stock</field>
+        <field name="MANUFACTURER">DOIT</field>
+      </fields>
+      <pins>
+        <pin num="1" name="3V3" type="power_out"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="D15" type="bidirectional"/>
+        <pin num="4" name="D2" type="bidirectional"/>
+        <pin num="5" name="D4" type="bidirectional"/>
+        <pin num="6" name="GPIO16" type="bidirectional"/>
+        <pin num="7" name="GPIO17" type="bidirectional"/>
+        <pin num="8" name="D5" type="bidirectional"/>
+        <pin num="9" name="D18" type="bidirectional"/>
+        <pin num="10" name="D19" type="bidirectional"/>
+        <pin num="11" name="D21" type="bidirectional"/>
+        <pin num="12" name="RX0" type="bidirectional"/>
+        <pin num="13" name="TX0" type="bidirectional"/>
+        <pin num="14" name="D22" type="bidirectional"/>
+        <pin num="15" name="D23" type="bidirectional"/>
+        <pin num="16" name="EN" type="input"/>
+        <pin num="17" name="VP" type="input"/>
+        <pin num="18" name="VN" type="input"/>
+        <pin num="19" name="D34" type="input"/>
+        <pin num="20" name="D35" type="input"/>
+        <pin num="21" name="D32" type="bidirectional"/>
+        <pin num="22" name="D33" type="bidirectional"/>
+        <pin num="23" name="D25" type="bidirectional"/>
+        <pin num="24" name="D26" type="bidirectional"/>
+        <pin num="25" name="D27" type="bidirectional"/>
+        <pin num="26" name="D14" type="bidirectional"/>
+        <pin num="27" name="D12" type="bidirectional"/>
+        <pin num="28" name="D13" type="bidirectional"/>
+        <pin num="29" name="GND" type="power_in"/>
+        <pin num="30" name="VIN" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="Fuse">
+      <description>Fuse, small symbol</description>
+      <footprints>
+        <fp>*Fuse*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse_Small</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse, small symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="LED">
+      <description>Light emitting diode</description>
+      <footprints>
+        <fp>LED*</fp>
+        <fp>LED_SMD:*</fp>
+        <fp>LED_THT:*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Light emitting diode</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="Motor_DC">
+      <description>DC Motor</description>
+      <footprints>
+        <fp>PinHeader*P2.54mm*</fp>
+        <fp>TerminalBlock*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">M</field>
+        <field name="Value">Motor_DC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DC Motor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Course" part="TB6612FNG">
+      <description>Driver IC for Dual DC motor, SSOP-24</description>
+      <docs>https://toshiba.semicon-storage.com/us/product/linear/motordriver/detail.TB6612FNG.html</docs>
+      <footprints>
+        <fp>SSOP*5.3x8.2mm*P0.65mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TB6612FNG</field>
+        <field name="Footprint">Package_SO:SSOP-24_5.3x8.2mm_P0.65mm</field>
+        <field name="Datasheet">https://toshiba.semicon-storage.com/us/product/linear/motordriver/detail.TB6612FNG.html</field>
+        <field name="Description">Driver IC for Dual DC motor, SSOP-24</field>
+      </fields>
+      <pins>
+        <pin num="1" name="AO1" type="output"/>
+        <pin num="2" name="AO1" type="passive"/>
+        <pin num="3" name="PGND1" type="power_in"/>
+        <pin num="4" name="PGND1" type="passive"/>
+        <pin num="5" name="AO2" type="output"/>
+        <pin num="6" name="AO2" type="passive"/>
+        <pin num="7" name="BO2" type="output"/>
+        <pin num="8" name="BO2" type="passive"/>
+        <pin num="9" name="PGND2" type="power_in"/>
+        <pin num="10" name="PGND2" type="passive"/>
+        <pin num="11" name="BO1" type="output"/>
+        <pin num="12" name="BO1" type="passive"/>
+        <pin num="13" name="VM2" type="power_in"/>
+        <pin num="14" name="VM3" type="power_in"/>
+        <pin num="15" name="PWMB" type="input"/>
+        <pin num="16" name="BIN2" type="input"/>
+        <pin num="17" name="BIN1" type="input"/>
+        <pin num="18" name="GND" type="power_in"/>
+        <pin num="19" name="STBY" type="input"/>
+        <pin num="20" name="VCC" type="power_in"/>
+        <pin num="21" name="AIN1" type="input"/>
+        <pin num="22" name="AIN2" type="input"/>
+        <pin num="23" name="PWMA" type="input"/>
+        <pin num="24" name="VM1" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Course">
+      <uri>${KIPRJMOD}/course_symbols.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="3V3_1" pintype="power_out"/>
+      <node ref="U2" pin="20" pinfunction="VCC_20" pintype="power_in"/>
+    </net>
+    <net code="2" name="+5V" class="Default">
+      <node ref="U1" pin="30" pinfunction="VIN_30" pintype="power_in"/>
+      <node ref="U3" pin="3" pinfunction="OUT+_3" pintype="power_out"/>
+    </net>
+    <net code="3" name="+6V" class="Default">
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="VM2_13" pintype="power_in"/>
+      <node ref="U2" pin="14" pinfunction="VM3_14" pintype="power_in"/>
+      <node ref="U2" pin="24" pinfunction="VM1_24" pintype="power_in"/>
+      <node ref="U4" pin="3" pinfunction="OUT+_3" pintype="power_out"/>
+    </net>
+    <net code="4" name="BAT_ADC" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="D32_21" pintype="bidirectional"/>
+    </net>
+    <net code="5" name="BAT_RAW" class="Default">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="6" name="DIR_L_1" class="Default">
+      <node ref="U1" pin="23" pinfunction="D25_23" pintype="bidirectional"/>
+      <node ref="U2" pin="21" pinfunction="AIN1_21" pintype="input"/>
+    </net>
+    <net code="7" name="DIR_L_2" class="Default">
+      <node ref="U1" pin="25" pinfunction="D27_25" pintype="bidirectional"/>
+      <node ref="U2" pin="22" pinfunction="AIN2_22" pintype="input"/>
+    </net>
+    <net code="8" name="DIR_R_1" class="Default">
+      <node ref="U1" pin="24" pinfunction="D26_24" pintype="bidirectional"/>
+      <node ref="U2" pin="17" pinfunction="BIN1_17" pintype="input"/>
+    </net>
+    <net code="9" name="DIR_R_2" class="Default">
+      <node ref="U1" pin="22" pinfunction="D33_22" pintype="bidirectional"/>
+      <node ref="U2" pin="16" pinfunction="BIN2_16" pintype="input"/>
+    </net>
+    <net code="10" name="ENC_L_A" class="Default">
+      <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="D34_19" pintype="input"/>
+    </net>
+    <net code="11" name="ENC_L_B" class="Default">
+      <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="D35_20" pintype="input"/>
+    </net>
+    <net code="12" name="ENC_R_A" class="Default">
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="GPIO16_6" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="ENC_R_B" class="Default">
+      <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="GPIO17_7" pintype="bidirectional"/>
+    </net>
+    <net code="14" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U1" pin="29" pinfunction="GND_29" pintype="power_in"/>
+      <node ref="U2" pin="10" pinfunction="PGND2_10" pintype="passive"/>
+      <node ref="U2" pin="18" pinfunction="GND_18" pintype="power_in"/>
+      <node ref="U2" pin="3" pinfunction="PGND1_3" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="PGND1_4" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="PGND2_9" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="IN-_2" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="OUT-_4" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="IN-_2" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="OUT-_4" pintype="passive"/>
+    </net>
+    <net code="15" name="HEARTBEAT" class="Default">
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="D4_5" pintype="bidirectional"/>
+    </net>
+    <net code="16" name="LED_A" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+    </net>
+    <net code="17" name="MOTOR_L_N" class="Default">
+      <node ref="M1" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="M2" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="AO2_5" pintype="output"/>
+      <node ref="U2" pin="6" pinfunction="AO2_6" pintype="passive"/>
+    </net>
+    <net code="18" name="MOTOR_L_P" class="Default">
+      <node ref="M1" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="M2" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="AO1_1" pintype="output"/>
+      <node ref="U2" pin="2" pinfunction="AO1_2" pintype="passive"/>
+    </net>
+    <net code="19" name="MOTOR_R_N" class="Default">
+      <node ref="M3" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="M4" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="BO2_7" pintype="output"/>
+      <node ref="U2" pin="8" pinfunction="BO2_8" pintype="passive"/>
+    </net>
+    <net code="20" name="MOTOR_R_P" class="Default">
+      <node ref="M3" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="M4" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="BO1_11" pintype="output"/>
+      <node ref="U2" pin="12" pinfunction="BO1_12" pintype="passive"/>
+    </net>
+    <net code="21" name="PWM_L" class="Default">
+      <node ref="U1" pin="9" pinfunction="D18_9" pintype="bidirectional"/>
+      <node ref="U2" pin="23" pinfunction="PWMA_23" pintype="input"/>
+    </net>
+    <net code="22" name="PWM_R" class="Default">
+      <node ref="U1" pin="10" pinfunction="D19_10" pintype="bidirectional"/>
+      <node ref="U2" pin="15" pinfunction="PWMB_15" pintype="input"/>
+    </net>
+    <net code="23" name="STBY" class="Default">
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="D5_8" pintype="bidirectional"/>
+      <node ref="U2" pin="19" pinfunction="STBY_19" pintype="input"/>
+    </net>
+    <net code="24" name="VBAT" class="Default">
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="IN+_1" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="IN+_1" pintype="power_in"/>
+    </net>
+    <net code="25" name="unconnected-(U1-D2-Pad4)" class="Default">
+      <node ref="U1" pin="4" pinfunction="D2_4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="26" name="unconnected-(U1-D12-Pad27)" class="Default">
+      <node ref="U1" pin="27" pinfunction="D12_27" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(U1-D13-Pad28)" class="Default">
+      <node ref="U1" pin="28" pinfunction="D13_28" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(U1-D14-Pad26)" class="Default">
+      <node ref="U1" pin="26" pinfunction="D14_26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(U1-D15-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="D15_3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(U1-D21-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="D21_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(U1-D22-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="D22_14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(U1-D23-Pad15)" class="Default">
+      <node ref="U1" pin="15" pinfunction="D23_15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(U1-EN-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="EN_16" pintype="input+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U1-RX0-Pad12)" class="Default">
+      <node ref="U1" pin="12" pinfunction="RX0_12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U1-TX0-Pad13)" class="Default">
+      <node ref="U1" pin="13" pinfunction="TX0_13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U1-VN-Pad18)" class="Default">
+      <node ref="U1" pin="18" pinfunction="VN_18" pintype="input+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1-VP-Pad17)" class="Default">
+      <node ref="U1" pin="17" pinfunction="VP_17" pintype="input+no_connect"/>
+    </net>
+  </nets>
+</export>

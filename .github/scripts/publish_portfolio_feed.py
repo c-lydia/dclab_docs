@@ -43,4 +43,4 @@ except HTTPError as error:
     if error.code != 404:
         raise
 api('contents/articles.json', 'PUT', payload)
-print('Published articles.json on portfolio-articles.')
+print(f'Published articles.json on {branch}.')

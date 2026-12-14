@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" fill="#F5F8FF"/>
+<text x="35" y="45" font-family="DejaVu Sans,sans-serif" font-size="28" fill="#0C0A9E">I2S: clocked stereo slots; MSB follows WS by one bit</text>
+<text x="35" y="163" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">BCLK</text>
+<text x="35" y="278" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">WS</text>
+<text x="35" y="413" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">SD</text>
+<path d="M155,180 L183,180 L183,140 L211,140 L211,180 L239,180 L239,140 L267,140 L267,180 L295,180 L295,140 L323,140 L323,180 L351,180 L351,140 L379,140 L379,180 L407,180 L407,140 L435,140 L435,180 L463,180 L463,140 L491,140 L491,180 L519,180 L519,140 L547,140 L547,180 L575,180 L575,140 L603,140 L603,180 L631,180 L631,140 L659,140 L659,180 L687,180 L687,140 L715,140 L715,180 L743,180 L743,140 L771,140 L771,180 L799,180 L799,140 L827,140 L827,180 L855,180 L855,140 L883,140 L883,180 L911,180 L911,140 L939,140 L939,180 L967,180 L967,140 L995,140 L995,180 L1023,180 L1023,140 L1051,140 L1051,180 L1079,180" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M155,250 L267,250" fill="none" stroke="#187F93" stroke-width="3"/>
+<path d="M267,250 L267,290" fill="none" stroke="#187F93" stroke-width="3"/>
+<path d="M267,290 L1079,290" fill="none" stroke="#187F93" stroke-width="3"/>
+<text x="170" y="235" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#187F93">RIGHT</text>
+<text x="570" y="320" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#187F93">LEFT SLOT (WS LOW)</text>
+<rect x="155" y="375" width="112" height="58" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="170" y="407" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E"></text>
+<text x="160" y="412" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#21283C">...</text>
+<rect x="267" y="375" width="56" height="58" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="282" y="407" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E"></text>
+<text x="272" y="412" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#21283C">LSB</text>
+<rect x="323" y="375" width="56" height="58" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="338" y="407" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E"></text>
+<text x="328" y="412" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#21283C">MSB</text>
+<rect x="379" y="375" width="56" height="58" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="394" y="407" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E"></text>
+<text x="384" y="412" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#21283C">bit 14</text>
+<rect x="435" y="375" width="644" height="58" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="450" y="407" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E"></text>
+<text x="440" y="412" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#21283C">... remaining left sample bits ...</text>
+<path d="M267,335 L323,335" fill="none" stroke="#B04572" stroke-width="3"/>
+<text x="232" y="355" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#B04572">1 BCLK</text>
+<text x="35" y="515" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#21283C">Timing window around a channel change; 16-bit slots in the bench example.</text>
+<text x="35" y="565" font-family="DejaVu Sans,sans-serif" font-size="24" fill="#187F93">16,000 frames/s × 2 slots × 16 bits = 512,000 BCLK pulses/s</text>
+</svg>

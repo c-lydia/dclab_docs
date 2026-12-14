@@ -1,0 +1,16 @@
+digraph lesson {
+graph [bgcolor="white", pad="0.3", nodesep="0.5", ranksep="0.65", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF2FA", color="#273B62", fontname="DejaVu Sans", fontsize=15, margin="0.22,0.15"];
+edge [color="#405270", fontname="DejaVu Sans", fontsize=12, arrowsize=0.8];
+rankdir=TB;
+node [fontsize=14];
+boot [label="1. Startup / held X\nIDLE: zero; held button is not an edge"];
+enable [label="2. Release buttons, center sticks, new X press\nTELEOP: zero on entry", fillcolor="#D8F0E7"];
+move [label="3. Subsequent valid stick sample\nTELEOP: mapped velocity", fillcolor="#D8F0E7"];
+fault [label="4. Input age reaches 0.50 s\nESTOP: clear target; publish zero", fillcolor="#FCE1DE"];
+reconnect [label="5. Packets return / buttons held\nESTOP remains latched: zero", fillcolor="#FCE1DE"];
+reset [label="6. Release buttons, center sticks, new A press\nIDLE: zero; reset does not enable"];
+again [label="7. Release A, new X press with neutral input\nTELEOP: wait for subsequent motion sample", fillcolor="#D8F0E7"];
+boot -> enable -> move -> fault -> reconnect -> reset -> again;
+
+}

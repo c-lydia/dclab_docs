@@ -1,23 +1,8 @@
-# Projects and Technical Guides
+# Project guides
 
-Setup instructions and planning material for DCLab robotics projects.
+- [Control-system roadmap](Control%20System.md) · [HTML](Control%20System.html)
+- [STM32 toolchain setup](STM32%20Toolchain%20Installation.md)
 
-## Guides
+Edit the Markdown source before refreshing an export.
 
-| Guide | Purpose |
-|---|---|
-| [Control System](Control%20System.md) | Course roadmap and control-system topics |
-| [STM32 Toolchain Installation](STM32%20Toolchain%20Installation.md) | STM32 development and programming tools |
-
-[Control System.html](Control%20System.html) is an HTML export of the roadmap.
-Update the [Markdown source](Control%20System.md) first, then refresh the export
-when needed.
-
-## Related material
-
-- [Courses](../courses/README.md)
-- [Practical notebooks](../notebooks/README.md)
-- [Research notes](../research/README.md)
-- [Robot schematics](../hardware/schematics/)
-
-[Back to the repository guide](../README.md)
+[Courses](../courses/README.md) · [Notebooks](../notebooks/README.md) · [Repository](../README.md)

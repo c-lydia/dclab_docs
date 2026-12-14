@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" fill="#F5F8FF"/>
+<text x="35" y="45" font-family="DejaVu Sans,sans-serif" font-size="28" fill="#0C0A9E">SPI: shared clock and data, separate chip selects</text>
+<rect x="35" y="100" width="235" height="410" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="50" y="132" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">Controller</text>
+<rect x="770" y="95" width="360" height="205" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="785" y="127" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">Peripheral A</text>
+<rect x="770" y="350" width="360" height="205" fill="#EAF0FA" stroke="#0C0A9E" stroke-width="2"/>
+<text x="785" y="382" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#0C0A9E">Peripheral B</text>
+<text x="50" y="173" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">SCK</text>
+<path d="M270,185 L470,185" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="470" cy="185" r="5" fill="#0C0A9E"/>
+<path d="M470,185 L470,150" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M470,150 L770,150" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M470,185 L470,405" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M470,405 L770,405" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<text x="790" y="155" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">SCK</text>
+<text x="790" y="410" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">SCK</text>
+<text x="50" y="233" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">MOSI / COPI</text>
+<path d="M270,245 L535,245" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="535" cy="245" r="5" fill="#0C0A9E"/>
+<path d="M535,245 L535,195" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M535,195 L770,195" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M535,245 L535,450" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M535,450 L770,450" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<text x="790" y="200" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">MOSI / COPI</text>
+<text x="790" y="455" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">MOSI / COPI</text>
+<text x="50" y="293" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">MISO / CIPO</text>
+<path d="M270,305 L600,305" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<circle cx="600" cy="305" r="5" fill="#0C0A9E"/>
+<path d="M600,305 L600,240" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M600,240 L770,240" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M600,305 L600,495" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<path d="M600,495 L770,495" fill="none" stroke="#0C0A9E" stroke-width="3"/>
+<text x="790" y="245" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">MISO / CIPO</text>
+<text x="790" y="500" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#21283C">MISO / CIPO</text>
+<text x="50" y="390" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">CS A</text>
+<path d="M270,380 L710,380" fill="none" stroke="#B04572" stroke-width="3"/>
+<path d="M710,380 L710,275" fill="none" stroke="#B04572" stroke-width="3"/>
+<path d="M710,275 L770,275" fill="none" stroke="#B04572" stroke-width="3"/>
+<text x="790" y="280" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#B04572">CS (active LOW)</text>
+<text x="50" y="465" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#21283C">CS B</text>
+<path d="M270,455 L720,455" fill="none" stroke="#187F93" stroke-width="3"/>
+<path d="M720,455 L720,530" fill="none" stroke="#187F93" stroke-width="3"/>
+<path d="M720,530 L770,530" fill="none" stroke="#187F93" stroke-width="3"/>
+<text x="790" y="535" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#187F93">CS (active LOW)</text>
+<text x="35" y="595" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#187F93">Only the selected peripheral drives MISO. All devices share reference ground.</text>
+</svg>

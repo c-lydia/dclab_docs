@@ -1,0 +1,15 @@
+digraph lesson {
+graph [bgcolor="white", pad="0.3", nodesep="0.5", ranksep="0.65", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF2FA", color="#273B62", fontname="DejaVu Sans", fontsize=15, margin="0.22,0.15"];
+edge [color="#405270", fontname="DejaVu Sans", fontsize=12, arrowsize=0.8];
+rankdir=LR;
+node [fontsize=20]; edge [fontsize=16];
+idle [label="IDLE\nzero output"];
+manual [label="TELEOP\nmapped velocity", fillcolor="#D8F0E7"];
+stop [label="ESTOP\nlatched zero", fillcolor="#FCE1DE"];
+idle -> manual [label="new X\n[enable guards]"];
+manual -> stop [label="new X / fault", color="#A33D3D"];
+idle -> stop [label="input fault", color="#A33D3D"];
+stop -> idle [label="new A [reset guards]"];
+
+}

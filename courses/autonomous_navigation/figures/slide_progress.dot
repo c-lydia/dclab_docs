@@ -1,0 +1,15 @@
+digraph lesson {
+graph [bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.45", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#EDF2FA", color="#273B62", fontname="DejaVu Sans", fontsize=14, margin="0.18,0.13"];
+edge [color="#405270", fontname="DejaVu Sans", fontsize=11, arrowsize=0.8];
+rankdir=LR;
+node [fontsize=18]; edge [fontsize=14];
+nav [label="NAVIGATING\nPose error → velocity", fillcolor="#D8F0E7"];
+settle [label="IN TOLERANCE\nZero; measured settling"];
+arrived [label="ARRIVED\nZero; wait for RT", fillcolor="#D8F0E7"];
+next [label="NEXT TARGET\nor IDLE if complete"];
+nav -> settle [label="pose inside\ntolerances"];
+settle -> arrived [label="0.30 s of new,\nstationary feedback"];
+arrived -> next [label="new RT\n[arrival still valid]"];
+
+}

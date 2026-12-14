@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="993.6pt" height="331.2pt" viewBox="0 0 993.6 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-24T17:20:40.736509</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 331.2 
+L 993.6 331.2 
+L 993.6 0 
+L 0 0 
+z
+" style="fill: #f5f8ff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 63.68 243.616 
+L 480.06 243.616 
+L 480.06 38.18 
+L 63.68 38.18 
+z
+" style="fill: #f5f8ff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 82.606364 243.616 
+L 82.606364 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m17c33bd896" d="M 0 0 
+L 0 3.5 
+" style="stroke: #21283c; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m17c33bd896" x="82.606364" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="82.606364" y="264.716" transform="rotate(-0 82.606364 264.716)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 129.922273 243.616 
+L 129.922273 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m17c33bd896" x="129.922273" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="129.922273" y="264.716" transform="rotate(-0 129.922273 264.716)">1</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 177.238182 243.616 
+L 177.238182 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m17c33bd896" x="177.238182" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="177.238182" y="264.716" transform="rotate(-0 177.238182 264.716)">2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 224.554091 243.616 
+L 224.554091 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m17c33bd896" x="224.554091" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="224.554091" y="264.716" transform="rotate(-0 224.554091 264.716)">3</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 271.87 243.616 
+L 271.87 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m17c33bd896" x="271.87" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="271.87" y="264.716" transform="rotate(-0 271.87 264.716)">4</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 319.185909 243.616 
+L 319.185909 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m17c33bd896" x="319.185909" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="319.185909" y="264.716" transform="rotate(-0 319.185909 264.716)">5</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 366.501818 243.616 
+L 366.501818 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m17c33bd896" x="366.501818" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="366.501818" y="264.716" transform="rotate(-0 366.501818 264.716)">6</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 413.817727 243.616 
+L 413.817727 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m17c33bd896" x="413.817727" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="413.817727" y="264.716" transform="rotate(-0 413.817727 264.716)">7</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_17">
+      <path d="M 461.133636 243.616 
+L 461.133636 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m17c33bd896" x="461.133636" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="461.133636" y="264.716" transform="rotate(-0 461.133636 264.716)">8</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 16px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="271.87" y="287.656" transform="rotate(-0 271.87 287.656)">Time (s)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_19">
+      <path d="M 63.68 234.278 
+L 480.06 234.278 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <defs>
+       <path id="mc1702b0eae" d="M 0 0 
+L -3.5 0 
+" style="stroke: #21283c; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc1702b0eae" x="63.68" y="234.278" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="56.68" y="241.328" transform="rotate(-0 56.68 241.328)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_21">
+      <path d="M 63.68 172.024667 
+L 480.06 172.024667 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mc1702b0eae" x="63.68" y="172.024667" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="56.68" y="179.074667" transform="rotate(-0 56.68 179.074667)">10</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_23">
+      <path d="M 63.68 109.771333 
+L 480.06 109.771333 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#mc1702b0eae" x="63.68" y="109.771333" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="56.68" y="116.821333" transform="rotate(-0 56.68 116.821333)">20</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_25">
+      <path d="M 63.68 47.518 
+L 480.06 47.518 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#mc1702b0eae" x="63.68" y="47.518" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="56.68" y="54.568" transform="rotate(-0 56.68 54.568)">30</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 16px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="31.598125" y="140.898" transform="rotate(-90 31.598125 140.898)">Wheel speed (rad/s)</text>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 82.606364 234.278 
+L 84.499 215.145495 
+L 86.391636 198.895368 
+L 88.284273 185.093379 
+L 90.176909 173.370706 
+L 92.069545 163.414095 
+L 93.962182 154.957481 
+L 95.854818 147.774885 
+L 97.747455 141.674372 
+L 99.640091 136.492923 
+L 101.532727 132.092076 
+L 103.425364 128.354232 
+L 105.318 125.179507 
+L 107.210636 122.483066 
+L 109.103273 120.192852 
+L 110.995909 118.247668 
+L 112.888545 116.595532 
+L 114.781182 115.192295 
+L 117.146977 113.731691 
+L 119.512773 112.540754 
+L 122.351727 111.398157 
+L 125.190682 110.50378 
+L 128.502795 109.7028 
+L 132.288068 109.028117 
+L 136.5465 108.490999 
+L 141.75125 108.053342 
+L 148.848636 107.699767 
+L 158.784977 107.458807 
+L 174.872386 107.325529 
+L 215.564068 107.282524 
+L 355.146 107.2812 
+L 355.619159 107.396742 
+L 356.092318 107.705229 
+L 357.038636 108.806829 
+L 357.984955 110.419899 
+L 359.404432 113.510882 
+L 361.297068 118.369002 
+L 367.921295 136.029636 
+L 370.287091 141.461263 
+L 372.179727 145.33615 
+L 374.072364 148.794652 
+L 375.965 151.856401 
+L 377.857636 154.550037 
+L 379.750273 156.90839 
+L 381.642909 158.965402 
+L 383.535545 160.75424 
+L 385.901341 162.660612 
+L 388.267136 164.252329 
+L 390.632932 165.57844 
+L 393.471886 166.878573 
+L 396.310841 167.919031 
+L 399.622955 168.871919 
+L 403.408227 169.694487 
+L 407.666659 170.367034 
+L 412.39825 170.889639 
+L 418.549318 171.331167 
+L 426.593023 171.660638 
+L 437.948841 171.878154 
+L 457.348364 171.993723 
+L 461.133636 172.001821 
+L 461.133636 172.001821 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #b43177; stroke-width: 2.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 82.606364 234.278 
+L 84.499 215.145495 
+L 86.391636 198.895368 
+L 88.284273 185.093379 
+L 90.176909 173.370706 
+L 92.069545 163.414095 
+L 93.962182 154.957481 
+L 95.854818 147.774885 
+L 97.747455 141.674372 
+L 99.640091 136.492923 
+L 101.532727 132.092076 
+L 103.425364 128.354232 
+L 105.318 125.179507 
+L 107.210636 122.483066 
+L 109.103273 120.192852 
+L 110.995909 118.247668 
+L 112.888545 116.595532 
+L 114.781182 115.192295 
+L 117.146977 113.731691 
+L 119.512773 112.540754 
+L 122.351727 111.398157 
+L 125.190682 110.50378 
+L 128.502795 109.7028 
+L 132.288068 109.028117 
+L 136.5465 108.490999 
+L 141.75125 108.053342 
+L 148.848636 107.699767 
+L 158.784977 107.458807 
+L 174.872386 107.325529 
+L 215.564068 107.282524 
+L 224.554091 107.28181 
+L 225.500409 126.385729 
+L 226.446727 141.728464 
+L 227.393045 153.974092 
+L 228.339364 163.674106 
+L 229.285682 171.286185 
+L 230.232 177.189858 
+L 231.178318 181.699566 
+L 232.124636 185.075576 
+L 233.070955 187.533062 
+L 234.017273 189.249702 
+L 234.963591 190.371992 
+L 235.909909 191.020527 
+L 236.856227 191.294388 
+L 237.802545 191.274811 
+L 238.748864 191.028229 
+L 240.168341 190.348411 
+L 242.060977 189.072866 
+L 244.899932 186.806899 
+L 249.158364 183.405665 
+L 251.997318 181.401849 
+L 254.836273 179.675569 
+L 257.675227 178.224661 
+L 260.514182 177.024755 
+L 263.826295 175.898488 
+L 267.138409 175.016339 
+L 270.923682 174.245476 
+L 275.182114 173.609476 
+L 280.386864 173.07188 
+L 286.537932 172.66543 
+L 294.581636 172.361305 
+L 306.410614 172.155171 
+L 327.229614 172.049269 
+L 397.257159 172.024756 
+L 461.133636 172.024667 
+L 461.133636 172.024667 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke: #0c0a9e; stroke-width: 2.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_29">
+    <path d="M 82.606364 47.518 
+L 224.080932 47.518 
+L 224.554091 172.024667 
+L 461.133636 172.024667 
+L 461.133636 172.024667 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke-dasharray: 10.36,4.48; stroke-dashoffset: 0; stroke: #187f93; stroke-width: 2.8"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 224.554091 243.616 
+L 224.554091 38.18 
+" clip-path="url(#p7b593123ab)" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #57627b; stroke-width: 1.4"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 63.68 243.616 
+L 63.68 38.18 
+" style="fill: none; stroke: #57627b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 63.68 243.616 
+L 480.06 243.616 
+" style="fill: none; stroke: #57627b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 17px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="271.87" y="32.18" transform="rotate(-0 271.87 32.18)">Unreachable target, then command reduction</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_31">
+     <path d="M 324.862031 54.57 
+L 335.862031 54.57 
+L 346.862031 54.57 
+" style="fill: none; stroke: #b43177; stroke-width: 2.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 11px; font-family: 'Ubuntu Sans'; text-anchor: start; fill: #21283c" x="355.662031" y="58.42" transform="rotate(-0 355.662031 58.42)">No anti-windup</text>
+    </g>
+    <g id="line2d_32">
+     <path d="M 324.862031 73.27 
+L 335.862031 73.27 
+L 346.862031 73.27 
+" style="fill: none; stroke: #0c0a9e; stroke-width: 2.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 11px; font-family: 'Ubuntu Sans'; text-anchor: start; fill: #21283c" x="355.662031" y="77.12" transform="rotate(-0 355.662031 77.12)">Conditional integration</text>
+    </g>
+    <g id="line2d_33">
+     <path d="M 324.862031 91.97 
+L 335.862031 91.97 
+L 346.862031 91.97 
+" style="fill: none; stroke-dasharray: 10.36,4.48; stroke-dashoffset: 0; stroke: #187f93; stroke-width: 2.8"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 11px; font-family: 'Ubuntu Sans'; text-anchor: start; fill: #21283c" x="355.662031" y="95.82" transform="rotate(-0 355.662031 95.82)">Target</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 561.02 243.616 
+L 977.4 243.616 
+L 977.4 38.18 
+L 561.02 38.18 
+z
+" style="fill: #f5f8ff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_10">
+     <g id="line2d_34">
+      <path d="M 579.946364 243.616 
+L 579.946364 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m17c33bd896" x="579.946364" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="579.946364" y="264.716" transform="rotate(-0 579.946364 264.716)">0</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_36">
+      <path d="M 627.262273 243.616 
+L 627.262273 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m17c33bd896" x="627.262273" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="627.262273" y="264.716" transform="rotate(-0 627.262273 264.716)">1</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_38">
+      <path d="M 674.578182 243.616 
+L 674.578182 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m17c33bd896" x="674.578182" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="674.578182" y="264.716" transform="rotate(-0 674.578182 264.716)">2</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_40">
+      <path d="M 721.894091 243.616 
+L 721.894091 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m17c33bd896" x="721.894091" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="721.894091" y="264.716" transform="rotate(-0 721.894091 264.716)">3</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_42">
+      <path d="M 769.21 243.616 
+L 769.21 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m17c33bd896" x="769.21" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="769.21" y="264.716" transform="rotate(-0 769.21 264.716)">4</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_44">
+      <path d="M 816.525909 243.616 
+L 816.525909 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m17c33bd896" x="816.525909" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="816.525909" y="264.716" transform="rotate(-0 816.525909 264.716)">5</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_46">
+      <path d="M 863.841818 243.616 
+L 863.841818 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#m17c33bd896" x="863.841818" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="863.841818" y="264.716" transform="rotate(-0 863.841818 264.716)">6</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_48">
+      <path d="M 911.157727 243.616 
+L 911.157727 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m17c33bd896" x="911.157727" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="911.157727" y="264.716" transform="rotate(-0 911.157727 264.716)">7</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_50">
+      <path d="M 958.473636 243.616 
+L 958.473636 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#m17c33bd896" x="958.473636" y="243.616" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="958.473636" y="264.716" transform="rotate(-0 958.473636 264.716)">8</text>
+     </g>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 16px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="769.21" y="287.656" transform="rotate(-0 769.21 287.656)">Time (s)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_52">
+      <path d="M 561.02 232.726844 
+L 977.4 232.726844 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#mc1702b0eae" x="561.02" y="232.726844" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="554.02" y="239.776844" transform="rotate(-0 554.02 239.776844)">0</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_54">
+      <path d="M 561.02 178.092928 
+L 977.4 178.092928 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#mc1702b0eae" x="561.02" y="178.092928" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="554.02" y="185.142928" transform="rotate(-0 554.02 185.142928)">1000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_56">
+      <path d="M 561.02 123.459011 
+L 977.4 123.459011 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_57">
+      <g>
+       <use xlink:href="#mc1702b0eae" x="561.02" y="123.459011" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="554.02" y="130.509011" transform="rotate(-0 554.02 130.509011)">2000</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_58">
+      <path d="M 561.02 68.825094 
+L 977.4 68.825094 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #ccd4e4; stroke-opacity: 0.6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_59">
+      <g>
+       <use xlink:href="#mc1702b0eae" x="561.02" y="68.825094" style="fill: #21283c; stroke: #21283c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <text style="font-size: 15px; font-family: 'Ubuntu Sans'; text-anchor: end; fill: #21283c" x="554.02" y="75.875094" transform="rotate(-0 554.02 75.875094)">3000</text>
+     </g>
+    </g>
+    <g id="text_34">
+     <text style="font-size: 16px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="512.01625" y="140.898" transform="rotate(-90 512.01625 140.898)">Integral contribution (PWM counts)</text>
+    </g>
+   </g>
+   <g id="line2d_60">
+    <path d="M 579.946364 231.087827 
+L 581.839 224.960091 
+L 584.204795 218.14312 
+L 586.570591 212.100577 
+L 588.936386 206.68948 
+L 591.302182 201.793248 
+L 594.141136 196.464822 
+L 596.980091 191.610313 
+L 600.292205 186.409637 
+L 604.077477 180.925609 
+L 608.335909 175.179743 
+L 613.540659 168.5748 
+L 619.691727 161.149407 
+L 627.735432 151.799225 
+L 640.037568 137.879272 
+L 663.222364 112.049874 
+L 721.420932 47.518 
+L 856.271273 209.298295 
+L 859.110227 212.2205 
+L 861.476023 214.347059 
+L 863.841818 216.191726 
+L 866.207614 217.772258 
+L 868.573409 219.114546 
+L 871.412364 220.45102 
+L 874.251318 221.533853 
+L 877.563432 222.534922 
+L 880.875545 223.310242 
+L 884.660818 223.982363 
+L 889.392409 224.58419 
+L 895.070318 225.063248 
+L 902.167705 225.424823 
+L 912.104045 225.684312 
+L 927.718295 225.836579 
+L 958.473636 225.892418 
+L 958.473636 225.892418 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #b43177; stroke-width: 2.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_61">
+    <path d="M 579.946364 232.726844 
+L 620.638045 232.726844 
+L 621.111205 232.170393 
+L 633.8865 232.170393 
+L 634.359659 231.635714 
+L 721.420932 231.635714 
+L 722.36725 232.683727 
+L 723.313568 233.413726 
+L 724.259886 233.888681 
+L 725.206205 234.160419 
+L 726.625682 234.278 
+L 728.045159 234.145061 
+L 729.937795 233.718557 
+L 732.77675 232.804909 
+L 740.347295 230.232914 
+L 744.132568 229.208766 
+L 747.917841 228.396007 
+L 752.176273 227.701218 
+L 757.381023 227.099322 
+L 763.532091 226.636752 
+L 771.102636 226.30215 
+L 781.985295 226.06707 
+L 799.965341 225.93774 
+L 847.28125 225.898509 
+L 958.473636 225.897605 
+L 958.473636 225.897605 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke: #0c0a9e; stroke-width: 2.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_62">
+    <path d="M 721.894091 243.616 
+L 721.894091 38.18 
+" clip-path="url(#pcf445d9638)" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #57627b; stroke-width: 1.4"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 561.02 243.616 
+L 561.02 38.18 
+" style="fill: none; stroke: #57627b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 561.02 243.616 
+L 977.4 243.616 
+" style="fill: none; stroke: #57627b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 17px; font-family: 'Ubuntu Sans'; text-anchor: middle; fill: #21283c" x="769.21" y="32.18" transform="rotate(-0 769.21 32.18)">Stored error delays recovery</text>
+   </g>
+   <g id="legend_2">
+    <g id="line2d_63">
+     <path d="M 822.202031 54.57 
+L 833.202031 54.57 
+L 844.202031 54.57 
+" style="fill: none; stroke: #b43177; stroke-width: 2.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_36">
+     <text style="font-size: 11px; font-family: 'Ubuntu Sans'; text-anchor: start; fill: #21283c" x="853.002031" y="58.42" transform="rotate(-0 853.002031 58.42)">No anti-windup</text>
+    </g>
+    <g id="line2d_64">
+     <path d="M 822.202031 73.27 
+L 833.202031 73.27 
+L 844.202031 73.27 
+" style="fill: none; stroke: #0c0a9e; stroke-width: 2.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_37">
+     <text style="font-size: 11px; font-family: 'Ubuntu Sans'; text-anchor: start; fill: #21283c" x="853.002031" y="77.12" transform="rotate(-0 853.002031 77.12)">Conditional integration</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_38">
+   <!-- ILLUSTRATIVE MODEL  /  $K=0.08$; $\tau=0.25\,\mathrm{s}$; maximum model speed = 20.4 rad/s at 255 counts -->
+   <g style="fill: #57627b" transform="translate(258.815 326.232)">
+    <text>
+     <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">I</tspan>
+     <tspan x="2.815979" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">L</tspan>
+     <tspan x="8.414932" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">L</tspan>
+     <tspan x="14.013885" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">U</tspan>
+     <tspan x="21.526825" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">S</tspan>
+     <tspan x="27.290787" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">T</tspan>
+     <tspan x="33.406738" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">R</tspan>
+     <tspan x="40.270691" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">A</tspan>
+     <tspan x="47.420639" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">T</tspan>
+     <tspan x="53.536591" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">I</tspan>
+     <tspan x="56.35257" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">V</tspan>
+     <tspan x="63.337524" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">E</tspan>
+     <tspan x="69.508484" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="72.027466" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">M</tspan>
+     <tspan x="81.586395" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">O</tspan>
+     <tspan x="90.12233" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">D</tspan>
+     <tspan x="97.888275" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">E</tspan>
+     <tspan x="104.059235" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">L</tspan>
+     <tspan x="109.658188" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="112.17717" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="114.696152" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">/</tspan>
+     <tspan x="118.744125" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="121.263107" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="168.990585" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">;</tspan>
+     <tspan x="171.696564" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="226.350103" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">;</tspan>
+     <tspan x="229.056081" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="231.575063" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">m</tspan>
+     <tspan x="241.067998" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">a</tspan>
+     <tspan x="246.72196" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">x</tspan>
+     <tspan x="252.276922" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">i</tspan>
+     <tspan x="254.949895" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">m</tspan>
+     <tspan x="264.442831" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">u</tspan>
+     <tspan x="270.723791" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">m</tspan>
+     <tspan x="280.216726" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="282.735708" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">m</tspan>
+     <tspan x="292.228643" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">o</tspan>
+     <tspan x="298.663595" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">d</tspan>
+     <tspan x="305.098546" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">e</tspan>
+     <tspan x="311.170507" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">l</tspan>
+     <tspan x="314.05248" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="316.571462" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">s</tspan>
+     <tspan x="321.345434" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">p</tspan>
+     <tspan x="327.780385" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">e</tspan>
+     <tspan x="333.852346" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">e</tspan>
+     <tspan x="339.924306" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">d</tspan>
+     <tspan x="346.359258" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="348.87824" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">=</tspan>
+     <tspan x="355.082189" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="357.601171" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">2</tspan>
+     <tspan x="363.80512" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">0</tspan>
+     <tspan x="370.009069" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">.</tspan>
+     <tspan x="372.715047" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">4</tspan>
+     <tspan x="378.918996" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="381.437978" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">r</tspan>
+     <tspan x="385.606954" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">a</tspan>
+     <tspan x="391.260915" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">d</tspan>
+     <tspan x="397.695867" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">/</tspan>
+     <tspan x="401.743841" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">s</tspan>
+     <tspan x="406.517812" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="409.036794" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">a</tspan>
+     <tspan x="414.690755" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">t</tspan>
+     <tspan x="419.013723" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="421.532705" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">2</tspan>
+     <tspan x="427.736654" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">5</tspan>
+     <tspan x="433.940603" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">5</tspan>
+     <tspan x="440.144552" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b"> </tspan>
+     <tspan x="442.663534" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">c</tspan>
+     <tspan x="447.778493" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">o</tspan>
+     <tspan x="454.213445" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">u</tspan>
+     <tspan x="460.494405" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">n</tspan>
+     <tspan x="466.775365" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">t</tspan>
+     <tspan x="471.098333" y="-0.390625" style="font-size: 11px; font-family: 'Ubuntu Sans'; fill: #57627b">s</tspan>
+     <tspan x="123.782089" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">K</tspan>
+     <tspan x="174.215546" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">τ</tspan>
+     <tspan x="133.138535" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">=</tspan>
+     <tspan x="144.498398" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">0</tspan>
+     <tspan x="151.496933" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">.</tspan>
+     <tspan x="154.993515" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">0</tspan>
+     <tspan x="161.99205" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">8</tspan>
+     <tspan x="182.981171" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">=</tspan>
+     <tspan x="194.341034" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">0</tspan>
+     <tspan x="201.339569" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">.</tspan>
+     <tspan x="204.836151" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">2</tspan>
+     <tspan x="211.834686" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">5</tspan>
+     <tspan x="220.619146" y="-0.390625" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #57627b">s</tspan>
+    </text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7b593123ab">
+   <rect x="63.68" y="38.18" width="416.38" height="205.436"/>
+  </clipPath>
+  <clipPath id="pcf445d9638">
+   <rect x="561.02" y="38.18" width="416.38" height="205.436"/>
+  </clipPath>
+ </defs>
+</svg>
