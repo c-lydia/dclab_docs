@@ -7,9 +7,9 @@ Notes explain the concepts and focused logic. Complete programs stay in `source/
 | Chapter | Lesson |
 | --- | --- |
 | 1 | [Microcontrollers and PWM](microcontrollers-and-pwm/README.md) |
-| 2 | [Power architecture and ADC](power-architecture-and-adc/README.md) |
-| 3 | [DC motor drive](dc-motor-drive/README.md) |
-| 4 | [Embedded software and scheduling](embedded-software/README.md) |
+| 2 | [DC motor drive](dc-motor-drive/README.md) |
+| 3 | [Embedded software and scheduling](embedded-software/README.md) |
+| 4 | [Power architecture and ADC](power-architecture-and-adc/README.md) |
 | 5 | [Quadrature encoders](quadrature_encoders/README.md) |
 | 6 | [Embedded communication](communication-protocols/README.md) |
 | 7 | [Control-system fundamentals](control_system/README.md) |
